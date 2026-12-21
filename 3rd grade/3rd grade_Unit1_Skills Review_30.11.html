@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grade 3 · Unit 1 · Review Your Skills</title><style>
+:root{font-family:Arial,sans-serif;color:#20334c;background:#f0f6fb}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(110deg,#1e8292,#5865bc);color:white;padding:25px max(18px,calc((100% - 920px)/2))}header h1{margin:5px 0;font-size:clamp(26px,5vw,40px)}main{max-width:920px;margin:18px auto;padding:0 14px 30px}.card{background:white;border-radius:19px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #1b47761a}.card h2{margin:0 0 12px;color:#245f8d}.sub{color:#536478}.goal{display:inline-block;padding:8px 12px;background:#e7f8f2;border-radius:20px;margin:4px}button,select,input,textarea{font:inherit}button{background:#176d8c;color:white;border:0;border-radius:10px;padding:10px 15px;cursor:pointer;margin:4px}button:hover{background:#114e66}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid orange}.secondary{background:#eef1fb;color:#263c75}.secondary:hover{background:#dce5ff}.answer{display:inline-block;min-width:105px;border:2px solid #bdcde0;border-radius:8px;padding:8px;margin:3px;background:#fff}input.answer{width:150px}.line{margin:10px 0;line-height:2.3}.feedback{font-weight:bold;min-height:25px;margin:8px 0}.ok{color:#087346}.bad{color:#b22937}.choices{display:flex;flex-wrap:wrap;gap:6px}.choice{background:#eaf3fb;color:#174564;border:2px solid transparent}.choice.active{border-color:#157f8a;background:#c8f3e8}.question{padding:12px 0;border-bottom:1px solid #e5eaf0}.question:last-child{border:0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.picture{font-size:55px;background:#f3f7fb;padding:18px;border-radius:15px;text-align:center;min-width:120px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.tag{font-weight:bold;color:#166a8d}.mini{font-size:14px;color:#536478}.hidden{display:none}.clock{position:relative;border:7px solid #467eaa;width:210px;height:210px;border-radius:50%;margin:16px auto;background:white}.clock .n{position:absolute;transform:translate(-50%,-50%);font-weight:bold}.clock .hand{position:absolute;left:50%;top:50%;transform-origin:bottom center;background:#263e5e;border-radius:5px}.hour{height:55px;width:7px;margin-top:-55px}.minute{height:78px;width:4px;margin-top:-78px}.center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:12px;height:12px;background:#f0715e;border-radius:50%}.vocab{display:flex;flex-wrap:wrap;gap:8px}.word{background:#eef9fb;padding:10px;border-radius:10px;min-width:125px}.word button{font-size:12px;padding:6px}.progress{background:#dceaf4;border-radius:12px;height:14px;overflow:hidden}.bar{height:100%;width:0;background:#20a68b;transition:width .2s}footer{text-align:center;color:#637187;padding:20px}@media print{button,header .controls{display:none}.card{box-shadow:none;break-inside:avoid}}
+.tile-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}.tile{font-size:24px;min-height:76px;background:#5b55ae}.tile:disabled{background:#c8d1df;color:#566274;cursor:default}.tile-question-title{font-size:22px;font-weight:bold;margin:10px 0}.tile-option{display:block;width:100%;text-align:left;background:#eaf3fb;color:#174564;border:2px solid #cbdcec}.tile-option:hover{background:#d4eaff}.tile-option:disabled{opacity:.8;cursor:default}.tile-selected{border-color:#167b5e;background:#c9f2e2}.team-actions{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:480px){.tile-board{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:64px}}
+.grammar-visual{background:#f1f7ff;border:2px solid #d2e5fc;border-radius:17px;padding:16px;margin:16px 0}.grammar-visual h3{margin-top:0}.pronoun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}.pronoun-pair{background:white;border-radius:13px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:21px}.pronoun-pair strong{color:#116e9d;font-size:28px}.pronoun-pair small{font-size:15px}.arrow{color:#c04d79}.grammar-tip{font-size:18px}.morning-answers{margin-top:15px;border-top:2px dashed #cbdcec;padding-top:15px}.copy-sentences{font-size:clamp(23px,3.2vw,31px);font-weight:700;line-height:1.85;padding-left:1.5em}.copy-sentences li{padding-left:8px}
+.jeopardy-rules{background:#fff6db;border-radius:12px;padding:14px;font-size:17px;line-height:1.7}.team-scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}.team-score{border:3px solid #d6e0f0;border-radius:15px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}.team-score.active-team{border-color:#f6b83f;background:#fff7e1;box-shadow:0 0 0 3px #f6b83f33}.team-score input{width:120px;max-width:100%;font-weight:700;border:1px solid #aabdd1;border-radius:6px;padding:5px}.team-score strong{font-size:38px;color:#184b88}.turn-notice{background:#e6f3ff;padding:14px;border-radius:12px;font-size:21px;font-weight:800;text-align:center}.jeopardy-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#142d79;padding:7px;border-radius:13px;margin:14px 0}.jeopardy-category{color:white;text-align:center;font-size:clamp(12px,2.5vw,17px);font-weight:800;padding:12px 3px;min-height:57px;display:flex;align-items:center;justify-content:center;background:#173f9e}.jeopardy-tile{margin:0;border-radius:3px;background:#1742a6;color:#ffda63;font-size:clamp(20px,4vw,32px);font-weight:900;min-height:75px;border:2px solid #6a89dc}.jeopardy-tile:hover{background:#295ac3}.jeopardy-tile:disabled{background:#182e65;color:#b7c6e4;cursor:default}.jeopardy-question{background:#f4f8ff;border:2px solid #c7d9f8;border-radius:15px;padding:20px;margin:14px 0}.jeopardy-question .tile-question-title{font-size:clamp(22px,3vw,30px);line-height:1.4}.jeopardy-value{font-weight:900;color:#1742a6;font-size:23px}.score-history{background:#f4f6fa;border-radius:12px;padding:12px;margin:12px 0}.score-history p{margin:7px 0;font-size:15px}@media(max-width:480px){.team-scoreboard{gap:7px}.jeopardy-tile{min-height:64px}.jeopardy-category{min-height:68px}}
+</style></head><body><header><div class="controls row"><button class="secondary" data-act="lang" data-value="en">EN</button><button class="secondary" data-act="lang" data-value="ro">RO</button><button class="secondary" data-act="lang" data-value="ru">RU</button><button data-act="reset">↻ Reset All</button></div><h1>🌟 Unit 1 · Review Your Skills</h1><p>English · Grade 3 · A1.2 · Textbook pp. 18–19</p><div class="progress"><div class="bar" id="bar"></div></div><p id="score">0 / 0 checked correctly</p></header><main>
+<section class="card"><h2>🎯 I can…</h2><span class="goal">I can greet people.</span><span class="goal">I can describe people.</span><span class="goal">I can talk about routines and healthy habits.</span><span class="goal">I can use my / his / her / our / their.</span><p class="sub" data-i18n="instructions">Choose or write an answer. Press Check Answer for each question. Use Retry to practise again.</p></section>
+<section class="card"><h2>🔥 Warm-up · Say it!</h2><p>Good morning! ☀️ How are you today?</p><button data-act="speak" data-text="Good morning! How are you today?">🔊 Listen</button><p class="sub">Smile, wave and greet your classmate.</p></section>
+<section class="card"><h2>📚 Useful words · Listen & translate</h2><div class="vocab" id="wordlist"></div><p class="mini">Speech uses your device's built-in voice; available voices depend on the browser.</p></section>
+<section class="card" id="ex1"><h2>1. 👋 Can you greet your classmates and teachers?</h2><p class="sub">Complete the dialogues.</p><div id="greetings"></div><button class="secondary" data-act="retry" data-section="greetings">↻ Retry</button></section>
+<section class="card" id="ex2"><h2>2. 👧🧒 Can you describe a person?</h2><p>Write three sentences to describe <b>Olga</b> and three about <b>Andrei</b>.</p><div class="two"><div><div class="picture">👧📖</div><b>Olga</b><p class="mini">In the textbook: a girl with dark hair, wearing a patterned pink top, reading a book.</p><textarea id="olga" rows="4" style="width:100%" placeholder="Olga is…"></textarea></div><div><div class="picture">🧑🎒</div><b>Andrei</b><p class="mini">In the textbook: a boy with short dark hair, wearing a checked shirt and a backpack.</p><textarea id="andrei" rows="4" style="width:100%" placeholder="Andrei has…"></textarea></div></div><button data-act="toggle" data-target="model2">👀 Show / Hide model</button><div id="model2" class="hidden"><p><b>Olga:</b> Olga is a girl. She has dark hair. She likes reading.</p><p><b>Andrei:</b> Andrei is a boy. He has short dark hair. He has a backpack.</p></div></section>
+<section class="card" id="ex3"><h2>3. ✏️ Can you choose and write in the correct word?</h2><div class="grammar-visual">
+<h3>🧠 Remember! Personal → Possessive</h3>
+<p><b>Personal pronoun</b> = WHO? 👤 &nbsp; <b>Possessive adjective</b> = WHOSE? 🎒</p>
+<div class="pronoun-grid">
+<div class="pronoun-pair"><span>👤 I</span><span class="arrow">➜</span><strong>MY</strong><small>my bag 🎒</small></div>
+<div class="pronoun-pair"><span>👦 HE</span><span class="arrow">➜</span><strong>HIS</strong><small>his dog 🐶</small></div>
+<div class="pronoun-pair"><span>👧 SHE</span><span class="arrow">➜</span><strong>HER</strong><small>her book 📖</small></div>
+<div class="pronoun-pair"><span>👫 WE</span><span class="arrow">➜</span><strong>OUR</strong><small>our school 🏫</small></div>
+<div class="pronoun-pair"><span>👥 THEY</span><span class="arrow">➜</span><strong>THEIR</strong><small>their house 🏠</small></div>
+</div>
+<p class="grammar-tip">💡 <b>Remember:</b> HE → HIS, SHE → HER, WE → OUR, THEY → THEIR.</p>
+<details><summary>🌐 Explicație RO / Объяснение RU</summary><p><b>RO:</b> Pronumele personal arată cine face acțiunea: I, he, she, we, they. Adjectivul posesiv arată cui aparține un lucru: my, his, her, our, their. Se pune înaintea substantivului: <i>her book</i>.</p><p><b>RU:</b> Личное местоимение показывает, кто действует: I, he, she, we, they. Притяжательное слово показывает, кому принадлежит предмет: my, his, her, our, their. Оно стоит перед существительным: <i>her book</i>.</p></details>
+</div><p><b>Word bank:</b> My · His · Her · Our · Their</p><div id="possessives"></div><button class="secondary" data-act="retry" data-section="possessives">↻ Retry</button></section>
+<section class="card" id="ex4"><h2>4. 🌅 What do you do in the morning?</h2><p>Match the beginnings and endings.</p><div id="morning"></div><button class="secondary" data-act="retry" data-section="morning">↻ Retry</button><div class="morning-answers"><button data-act="show-morning" id="showMorning">📖 Show all 5 correct sentences</button>
+<div id="morningSentences" class="hidden" aria-live="polite">
+<p class="mini">Read aloud and copy the sentences into your notebook.</p>
+<ol class="copy-sentences"><li>I wash my face.</li><li>I brush my teeth.</li><li>I comb my hair.</li><li>I put on my jeans.</li><li>I go to school.</li></ol>
+<button class="secondary" data-act="speak" data-text="I wash my face. I brush my teeth. I comb my hair. I put on my jeans. I go to school.">🔊 Listen to all</button>
+</div></div></section>
+<section class="card"><h2>🎮 Extra Game 1 · Vocabulary challenge</h2><p>Choose the correct phrase for each emoji.</p><div id="vocabGame"></div><button class="secondary" data-act="retry" data-section="vocabGame">↻ Retry</button></section>
+<section class="card" id="ex5"><h2>5. 🕒 What does Robbie usually do?</h2><p>Look at the pictures in your textbook and tell the time for <b>a)</b> eating, <b>b)</b> exercising and <b>c)</b> doing schoolwork. The clock faces in the photograph are not clear enough to verify the exact times, so use the textbook to set each clock.</p><div id="robbie"></div><button class="secondary" data-act="retry" data-section="robbie">↻ Retry</button><p class="mini">Practice speaking: “Robbie usually eats at … o’clock.”</p></section>
+<section class="card" id="ex6"><h2>6. ✅ Can you answer the questions?</h2><div id="yesno"></div><button class="secondary" data-act="retry" data-section="yesno">↻ Retry</button></section>
+<section class="card" id="ex7"><h2>7. 🙅 Can you disagree?</h2><p>Use <b>doesn't</b> or <b>don't</b> to make negative sentences.</p><div id="disagree"></div><button class="secondary" data-act="retry" data-section="disagree">↻ Retry</button></section>
+<section class="card" id="ex8"><h2>8. 💬 Can you complete the sentences?</h2><div id="feelings"></div><button data-act="toggle" data-target="model8">👀 Show / Hide example</button><div class="hidden" id="model8"><p>When I am happy, I smile.<br>When I am sad, I cry.<br>When I am hungry, I eat.<br>When I am thirsty, I drink water.</p></div></section>
+<section class="card"><h2>🎮 Extra Game 2 · Grammar detective</h2><p>Choose the correct sentence.</p><div id="grammarGame"></div><button class="secondary" data-act="retry" data-section="grammarGame">↻ Retry</button></section>
+
+<section class="card" id="teamGame"><h2>🏆 Jeopardy-style Team Quiz</h2>
+<p class="sub">Choose a category and a point value. Correct answer = the points shown on the tile. Wrong answer = 0 points. No hidden bonuses or penalties.</p>
+<div class="jeopardy-rules">🎯 <b>100</b> = easy · <b>200</b> = medium · <b>300</b> = harder · <b>400</b> = challenge<br>👥 Teams take turns. The active team receives the points only when its answer is correct.</div>
+<div class="team-scoreboard">
+<div id="teamABox" class="team-score active-team"><label>🔵 <input id="teamAName" value="Team A" maxlength="22" aria-label="Team A name"></label><strong id="teamAScore">0</strong><span>points</span></div>
+<div id="teamBBox" class="team-score"><label>🟣 <input id="teamBName" value="Team B" maxlength="22" aria-label="Team B name"></label><strong id="teamBScore">0</strong><span>points</span></div>
+</div>
+<p id="teamTurn" class="turn-notice" aria-live="polite">Team A's turn</p>
+<div class="jeopardy-board" id="tileBoard" aria-label="Jeopardy question board"></div>
+<div id="tileQuestion" class="jeopardy-question hidden" aria-live="polite"></div>
+<p id="tileFeedback" class="feedback" aria-live="polite"></p>
+<div id="teamHistory" class="score-history" aria-live="polite"><b>Score history</b><div id="teamHistoryItems">No questions answered yet.</div></div>
+<button class="secondary" data-act="team-reset">↻ Start a new game</button>
+</section>
+<section class="card"><h2>🏁 My learning checklist</h2><label><input type="checkbox"> I can greet my teacher.</label><p><label><input type="checkbox"> I can use his / her / our / their.</label></p><p><label><input type="checkbox"> I can describe my morning.</label></p><p><label><input type="checkbox"> I can answer Yes/No questions.</label></p><button data-act="reset">↻ Reset All</button></section>
+</main><footer>Offline interactive revision · Grade 3 · Unit 1</footer><script>
+'use strict';
+let lang='en';const i18n={en:{instructions:'Choose or write an answer. Press Check Answer for each question. Use Retry to practise again.',check:'Check Answer',correct:'Correct! Great job!',wrong:'Try again. Correct answer: ',choose:'Choose…',say:'Listen'},ro:{instructions:'Alege sau scrie răspunsul. Apasă Verifică pentru fiecare întrebare. Folosește Reîncearcă pentru exersare.',check:'Verifică',correct:'Corect! Bravo!',wrong:'Mai încearcă. Răspuns corect: ',choose:'Alege…',say:'Ascultă'},ru:{instructions:'Выбери или напиши ответ. Нажми «Проверить» для каждого вопроса. «Повторить» для новой попытки.',check:'Проверить',correct:'Правильно! Молодец!',wrong:'Попробуй ещё. Правильный ответ: ',choose:'Выбери…',say:'Слушать'}};
+const data={greetings:[['Hello, ______?','how are you'],["I’m ______, thank you.",'fine'],['Good ______.','morning']],possessives:[['Tim has a dog. ______ dog is small.','His'],['We have a house. ______ house is big.','Our'],['Tina has a brother. ______ brother is a pupil.','Her'],['They go to school. ______ school is old.','Their'],['I have a friend. ______ friend can play tennis.','My']],morning:[['I wash','my face'],['I brush','my teeth'],['I comb','my hair'],['I put on','my jeans'],['I go','to school']],yesno:[['Do you eat healthy food? Yes, I ______.','do'],['Does Nick play football? Yes, he ______.','does'],['Do we wash our hands every day? Yes, we ______.','do'],['Does Tina play tennis? Yes, she ______.','does']],disagree:[['Tina likes nuts.','Tina doesn’t like nuts.'],['Dan likes coffee.','Dan doesn’t like coffee.'],['Dan and Alex like carrots.','Dan and Alex don’t like carrots.'],['Sofia and Alex like cheese.','Sofia and Alex don’t like cheese.']],vocabGame:[['🪥','I brush my teeth.'],['🏫','I go to school.'],['🪮','I comb my hair.'],['🧼','I wash my face.'],['👖','I put on my jeans.']],grammarGame:[['Choose the correct sentence:','She has a dog.'],['Choose the correct sentence:','We wash our hands.'],['Choose the correct sentence:','He doesn’t like coffee.'],['Choose the correct sentence:','They don’t play tennis.']]};
+const opts={morning:['my face','my hair','my jeans','to school','my teeth'],possessives:['My','His','Her','Our','Their'],yesno:['do','does','don’t','doesn’t'],vocabGame:['I go to school.','I brush my teeth.','I put on my jeans.','I comb my hair.','I wash my face.'],grammarGame:['She have a dog.','She has a dog.','We washes our hands.','We wash our hands.','He don’t like coffee.','He doesn’t like coffee.','They doesn’t play tennis.','They don’t play tennis.']};
+const checked={};function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function slug(s){return s.replace(/[^a-z0-9]/gi,'_')}
+function render(){for(const [section,rows] of Object.entries(data)){let out='';rows.forEach(([q,a],i)=>{const id=section+'_'+i;let choices=opts[section];if(section==='grammarGame')choices=opts.grammarGame.slice(i*2,i*2+2);let input=choices?'<select class="answer" id="'+id+'"><option value="">'+i18n[lang].choose+'</option>'+choices.map(x=>'<option value="'+escapeHtml(x)+'">'+escapeHtml(x)+'</option>').join('')+'</select>':'<input class="answer" id="'+id+'" autocomplete="off" placeholder="…">';out+='<div class="question"><div class="line"><b>'+(i+1)+'.</b> '+escapeHtml(q)+' '+input+'</div><button data-act="check" data-section="'+section+'" data-index="'+i+'">✓ '+i18n[lang].check+'</button><button class="secondary" data-act="speak" data-text="'+escapeHtml(section==='disagree'?a:q.replace(/______/g,'blank'))+'">🔊</button><div class="feedback" id="f_'+id+'" aria-live="polite"></div></div>'});document.getElementById(section).innerHTML=out}renderRobbie();renderFeelings();renderWords();updateProgress()}
+function renderRobbie(){const acts=['eats','exercises','does schoolwork'];document.getElementById('robbie').innerHTML=acts.map((a,i)=>'<div class="question"><b>'+['a','b','c'][i]+') Robbie usually '+a+' at</b> <select class="answer" id="time'+i+'">'+Array.from({length:12},(_,j)=>'<option value="'+(j+1)+'">'+(j+1)+':00</option>').join('')+'</select><button data-act="speak-time" data-index="'+i+'">🔊 Say sentence</button><div class="mini">Set the time shown in the textbook picture.</div></div>').join('')}
+function renderFeelings(){let words=['happy','sad','hungry','thirsty'];document.getElementById('feelings').innerHTML=words.map((w,i)=>'<div class="question">When I am '+w+', I <input class="answer" id="feeling'+i+'" placeholder="…">. <button data-act="speak-feeling" data-index="'+i+'">🔊</button></div>').join('')}
+const words=[['greet','a saluta','приветствовать'],['classmate','coleg de clasă','одноклассник'],['teacher','profesor','учитель'],['face','față','лицо'],['teeth','dinți','зубы'],['hair','păr','волосы'],['jeans','blugi','джинсы'],['healthy','sănătos','здоровый'],['usually','de obicei','обычно'],['hungry','flămând','голодный'],['thirsty','însetat','испытывающий жажду'],['nuts','nuci','орехи']];function renderWords(){document.getElementById('wordlist').innerHTML=words.map(([en,ro,ru])=>'<div class="word"><b>'+en+'</b><p class="mini">'+(lang==='en'?'Tap for translation':lang==='ro'?ro:ru)+'</p><button data-act="speak" data-text="'+en+'">🔊</button><button class="secondary" data-act="translate" data-en="'+en+'">🌐</button><div id="tr_'+slug(en)+'" class="mini"></div></div>').join('')}
+function normalize(s){return String(s).toLowerCase().replace(/[.!?,]/g,'').replace(/[’]/g,"'").replace(/\s+/g,' ').trim()}function progressKey(s,i){return s+'_'+i}function updateProgress(){const all=Object.values(data).reduce((n,x)=>n+x.length,0);const correct=Object.values(checked).filter(Boolean).length;document.getElementById('score').textContent=correct+' / '+all+' checked correctly';document.getElementById('bar').style.width=(100*correct/all)+'%'}function speak(s){if(!('speechSynthesis' in window)){alert('Speech is not supported by this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='en-GB';u.rate=.83;speechSynthesis.speak(u)}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const act=b.dataset.act;if(tileAction(b))return;if(act==='show-morning'){document.getElementById('morningSentences').classList.toggle('hidden');b.textContent=document.getElementById('morningSentences').classList.contains('hidden')?'📖 Show all 5 correct sentences':'🙈 Hide correct sentences';return}if(act==='speak')return speak(b.dataset.text);if(act==='speak-time'){let i=Number(b.dataset.index),a=['eats','exercises','does schoolwork'][i],t=document.getElementById('time'+i).value;return speak('Robbie usually '+a+' at '+t+" o'clock.")}if(act==='speak-feeling'){let i=Number(b.dataset.index),w=['happy','sad','hungry','thirsty'][i];return speak('When I am '+w+', I '+document.getElementById('feeling'+i).value)}if(act==='lang'){lang=b.dataset.value;document.querySelector('[data-i18n=instructions]').textContent=i18n[lang].instructions;for(let x of document.querySelectorAll('.question button[data-act=check]'))x.textContent='✓ '+i18n[lang].check;renderWords();return}if(act==='check'){const s=b.dataset.section,i=Number(b.dataset.index),id=progressKey(s,i),given=document.getElementById(id).value,expected=data[s][i][1],ok=normalize(given)===normalize(expected),f=document.getElementById('f_'+id);f.className='feedback '+(ok?'ok':'bad');f.textContent=ok?'✓ '+i18n[lang].correct:'✗ '+i18n[lang].wrong+expected;checked[id]=ok;updateProgress();return}if(act==='retry'){const s=b.dataset.section;if(s==='robbie'){for(let i=0;i<3;i++)document.getElementById('time'+i).selectedIndex=0;return}for(let i=0;i<data[s].length;i++){let id=progressKey(s,i);document.getElementById(id).value='';let f=document.getElementById('f_'+id);f.textContent='';f.className='feedback';delete checked[id]}updateProgress();return}if(act==='toggle'){document.getElementById(b.dataset.target).classList.toggle('hidden');return}if(act==='translate'){let w=words.find(x=>x[0]===b.dataset.en),x=document.getElementById('tr_'+slug(w[0]));x.textContent=x.textContent?'':('RO: '+w[1]+' · RU: '+w[2]);return}if(act==='reset'){if(!confirm('Reset all your answers?'))return;newTeamGame();for(const s of Object.keys(data)){for(let i=0;i<data[s].length;i++){let id=progressKey(s,i);document.getElementById(id).value='';document.getElementById('f_'+id).textContent=''}}for(let i=0;i<4;i++)document.getElementById('feeling'+i).value='';for(let i=0;i<3;i++)document.getElementById('time'+i).selectedIndex=0;document.getElementById('olga').value='';document.getElementById('andrei').value='';document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);Object.keys(checked).forEach(k=>delete checked[k]);updateProgress();return}});render();
+
+
+// Original classroom tile challenge: all questions and rewards are authored for this lesson.
+const tileQuestions=[
+{q:'How do you greet your teacher in the morning?',a:['Good morning!','Good night!','Goodbye!'],right:0},
+{q:'Tim has a dog. ___ dog is small.',a:['Her','His','Their'],right:1},
+{q:'We have a house. ___ house is big.',a:['Our','My','His'],right:0},
+{q:'I brush my ___.',a:['hair','teeth','jeans'],right:1},
+{q:'I comb my ___.',a:['face','teeth','hair'],right:2},
+{q:'Does Nick play football? Yes, he ___.',a:['do','does','don’t'],right:1},
+{q:'Do you eat healthy food? Yes, I ___.',a:['does','do','doesn’t'],right:1},
+{q:'Tina likes nuts. Disagree!',a:['Tina don’t like nuts.','Tina doesn’t like nuts.','Tina not like nuts.'],right:1},
+{q:'They go to school. ___ school is old.',a:['Their','Her','His'],right:0},
+{q:'When I am thirsty, I ___.',a:['drink water','comb my hair','go to bed'],right:0},
+{q:'Which is a healthy drink?',a:['Water','Coffee for children','Cola'],right:0},
+{q:'What do you do in the morning?',a:['I wash my face.','I washes my face.','I washing my face.'],right:0}
+];
+// 3 categories × 4 visible values. Each question has exactly one fixed reward.
+const tileCategories=['Greetings & Routines','My / His / Her','Healthy Habits'];
+const tileValues=[100,200,300,400];
+const tileOrder=[0,3,9,4,1,2,8,5,6,10,7,11]; // four questions in each category
+let tileState={turn:0,scores:[0,0],used:[],open:-1,answered:false,selected:-1,history:[]};
+function teamName(i){return document.getElementById(i===0?'teamAName':'teamBName').value.trim()||('Team '+(i?'B':'A'))}
+function tilePoints(i){const position=tileOrder.indexOf(i);return tileValues[Math.floor(position/3)]}
+function renderTiles(){
+ document.getElementById('teamAScore').textContent=tileState.scores[0];
+ document.getElementById('teamBScore').textContent=tileState.scores[1];
+ document.getElementById('teamABox').classList.toggle('active-team',tileState.turn===0);
+ document.getElementById('teamBBox').classList.toggle('active-team',tileState.turn===1);
+ const left=tileQuestions.length-tileState.used.length;
+ document.getElementById('teamTurn').textContent=left?'🎯 NOW PLAYING: '+teamName(tileState.turn)+' · '+left+' questions left':'🏁 Game over! '+(tileState.scores[0]===tileState.scores[1]?'It is a tie!':teamName(tileState.scores[0]>tileState.scores[1]?0:1)+' wins!');
+ let board=tileCategories.map(x=>'<div class="jeopardy-category">'+escapeHtml(x)+'</div>').join('');
+ for(let r=0;r<4;r++)for(let c=0;c<3;c++){
+  const i=tileOrder[r*3+c],points=tileValues[r],used=tileState.used.includes(i);
+  board+='<button class="jeopardy-tile" data-act="tile-open" data-index="'+i+'" '+(used||tileState.open>=0?'disabled':'')+' aria-label="'+escapeHtml(tileCategories[c])+' for '+points+' points">'+(used?'✓':points)+'</button>';
+ }
+ document.getElementById('tileBoard').innerHTML=board;
+ document.getElementById('teamHistoryItems').innerHTML=tileState.history.length?tileState.history.map(h=>'<p>'+escapeHtml(h)+'</p>').join(''):'No questions answered yet.';
+}
+function showTileQuestion(){
+ const i=tileState.open,q=tileQuestions[i],box=document.getElementById('tileQuestion');
+ box.classList.remove('hidden');
+ box.innerHTML='<div class="jeopardy-value">'+escapeHtml(teamName(tileState.turn))+' plays for '+tilePoints(i)+' points</div>'+
+ '<div class="tile-question-title">'+escapeHtml(q.q)+'</div>'+
+ q.a.map((a,j)=>'<button class="tile-option '+(tileState.selected===j?'tile-selected':'')+'" data-act="tile-select" data-index="'+j+'" '+(tileState.answered?'disabled':'')+'>'+String.fromCharCode(65+j)+'. '+escapeHtml(a)+'</button>').join('')+
+ '<div class="team-actions"><button data-act="tile-check" '+(tileState.answered?'disabled':'')+'>✓ Check Answer</button><button class="secondary" data-act="speak" data-text="'+escapeHtml(q.q)+'">🔊 Listen</button>'+
+ (tileState.answered?'<button data-act="tile-next">➡ Next team</button>':'')+'</div>';
+}
+function newTeamGame(){
+ tileState={turn:0,scores:[0,0],used:[],open:-1,answered:false,selected:-1,history:[]};
+ document.getElementById('tileQuestion').classList.add('hidden');
+ document.getElementById('tileFeedback').textContent='';
+ renderTiles();
+}
+function tileAction(b){
+ const act=b.dataset.act;
+ if(act==='team-reset'){newTeamGame();return true}
+ if(act==='tile-open'){
+  if(tileState.open>=0)return true;
+  const i=Number(b.dataset.index);
+  if(!Number.isInteger(i)||i<0||i>=tileQuestions.length||tileState.used.includes(i))return true;
+  tileState.open=i;tileState.selected=-1;tileState.answered=false;
+  document.getElementById('tileFeedback').textContent='';
+  showTileQuestion();renderTiles();return true;
+ }
+ if(act==='tile-select'){
+  if(tileState.answered||tileState.open<0)return true;
+  tileState.selected=Number(b.dataset.index);showTileQuestion();return true;
+ }
+ if(act==='tile-check'){
+  if(tileState.answered||tileState.open<0)return true;
+  if(tileState.selected<0){document.getElementById('tileFeedback').textContent='Choose an answer first!';return true}
+  const i=tileState.open,q=tileQuestions[i],ok=tileState.selected===q.right;
+  const reward=tilePoints(i),who=teamName(tileState.turn);
+  tileState.answered=true;
+  if(ok)tileState.scores[tileState.turn]+=reward;
+  const f=document.getElementById('tileFeedback');
+  f.className='feedback '+(ok?'ok':'bad');
+  f.textContent=ok?'✓ CORRECT! '+who+' earns +'+reward+' points.':'✗ Incorrect. Correct answer: '+q.a[q.right]+'. '+who+' earns 0 points.';
+  tileState.history.unshift(who+' · '+reward+'-point question · '+(ok?'+'+reward:'0')+' points');
+  tileState.used.push(i);showTileQuestion();renderTiles();return true;
+ }
+ if(act==='tile-next'){
+  if(!tileState.answered)return true;
+  tileState.turn=1-tileState.turn;tileState.open=-1;tileState.selected=-1;tileState.answered=false;
+  document.getElementById('tileQuestion').classList.add('hidden');
+  document.getElementById('tileFeedback').textContent='';
+  renderTiles();return true;
+ }
+ return false;
+}
+document.getElementById('teamAName').addEventListener('input',renderTiles);
+document.getElementById('teamBName').addEventListener('input',renderTiles);
+newTeamGame();
+</script></body></html>

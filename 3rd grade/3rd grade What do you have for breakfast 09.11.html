@@ -1,0 +1,927 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Stay Healthy Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: one column. A home path of eight stages; each stage opens as a screen with learn blocks first, then scored practice cards. Colour tabs echo the textbook (green, blue, pink). */
+:root{
+  --bg:#f1f7f6; --surface:#ffffff; --ink:#12303a; --muted:#4a666e; --line:#cfe0de;
+  --accent:#0e7c86; --accent-ink:#ffffff; --accent-soft:#d8eef0;
+  --green:#cfeedd; --blue:#d3e9f7; --pink:#fbd9d9;
+  --sun:#e9a23b; --good:#1d8a50; --good-soft:#d9f2e3; --bad:#c0392f; --bad-soft:#fbe0dd;
+  --display:'Comfortaa','Nunito',system-ui,sans-serif; --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1b20; --surface:#16282f; --ink:#e5f0ef; --muted:#9fb8bc; --line:#2a444c;
+    --accent:#52c4cf; --accent-ink:#06282d; --accent-soft:#17383e;
+    --green:#1c3d30; --blue:#1b3a4d; --pink:#442a2e;
+    --sun:#f3b55a; --good:#58c68a; --good-soft:#173a2a; --bad:#f08a80; --bad-soft:#442523;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1b20; --surface:#16282f; --ink:#e5f0ef; --muted:#9fb8bc; --line:#2a444c;
+  --accent:#52c4cf; --accent-ink:#06282d; --accent-soft:#17383e;
+  --green:#1c3d30; --blue:#1b3a4d; --pink:#442a2e;
+  --sun:#f3b55a; --good:#58c68a; --good-soft:#173a2a; --bad:#f08a80; --bad-soft:#442523;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 56px}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:700}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.hidden{display:none!important}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.tabs{display:flex;gap:6px;margin:10px 0 14px}
+.tabs i{display:block;height:10px;border-radius:3px}
+.tabs i:nth-child(1){width:64px;background:var(--green)}
+.tabs i:nth-child(2){width:34px;background:var(--blue)}
+.tabs i:nth-child(3){width:34px;background:var(--pink)}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.xp{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-variant-numeric:tabular-nums}
+.xp svg{width:18px;height:18px}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;color:var(--accent);font-weight:800;text-decoration:none}
+
+/* home path */
+.lead{color:var(--muted);max-width:60ch;margin:6px 0 18px}
+.path{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:12px}
+.path::before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:4px;border-radius:2px;background:var(--line)}
+.path li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start;position:relative}
+.node{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;background:var(--surface);border:3px solid var(--line);color:var(--muted);z-index:1}
+.node.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stagebtn{text-decoration:none;color:inherit;display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.stagebtn:hover{border-color:var(--accent)}
+.stagebtn .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.stagebtn h3{margin-bottom:2px}
+.stagebtn .sub{color:var(--muted);font-size:.93rem}
+.stagebtn .ref{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:800;padding:2px 9px;border-radius:6px;color:var(--ink)}
+.t-green{background:var(--green)} .t-blue{background:var(--blue)} .t-pink{background:var(--pink)}
+.stars{display:flex;gap:2px;flex:none}
+.stars svg{width:20px;height:20px}
+.star-on{fill:var(--sun)} .star-off{fill:none;stroke:var(--line);stroke-width:1.6}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;min-width:0}
+.card > h2,.card > h3{margin-bottom:8px}
+.note{color:var(--muted);font-size:.93rem}
+.stagehead{display:flex;gap:12px;align-items:center;margin:4px 0 4px}
+.stagehead .tag{flex:none;width:12px;align-self:stretch;border-radius:6px}
+.status{margin-top:10px;font-weight:800;color:var(--muted)}
+.status.ok{color:var(--good)}
+
+/* buttons */
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:9px 16px;font-weight:800}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn.small{padding:5px 11px;font-size:.88rem}
+.btn[disabled]{opacity:.5;cursor:default}
+.chip{background:var(--accent-soft);color:var(--ink);border:1px solid transparent;border-radius:999px;padding:6px 13px;font-weight:700}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);color:var(--accent-ink)}
+.row-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.listen{background:none;border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:.8rem;font-weight:800;color:var(--accent)}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.vc{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);display:grid;gap:4px;align-content:start;min-width:0}
+.vc .en{font-family:var(--display);font-weight:700;font-size:1.1rem}
+.vc .ipa{color:var(--muted);font-size:.9rem}
+.tr{display:flex;gap:8px;align-items:baseline}
+.lang{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:1px 6px;border-radius:5px;background:var(--blue);color:var(--ink)}
+.lang.ru{background:var(--pink)}
+.vc .eg{font-size:.9rem;color:var(--muted);font-style:italic}
+.vc.cover .tr span:last-child{filter:blur(7px);cursor:pointer;user-select:none}
+.vc.cover.shown .tr span:last-child{filter:none}
+.grouphead{margin-top:18px;display:flex;align-items:center;gap:8px}
+.grouphead i{width:26px;height:8px;border-radius:3px;display:block}
+
+/* reading */
+.dialogue{display:grid;gap:10px;margin-top:8px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:start}
+.who{font-weight:800;font-size:.92rem;padding:2px 8px;border-radius:6px;text-align:center}
+.who.leo{background:var(--blue)} .who.helen{background:var(--pink)} .who.tim{background:var(--green)} .who.alex{background:var(--blue)}
+.say{font-size:1.04rem}
+.w{border-bottom:2px dotted var(--accent);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;padding:0;font:inherit;color:inherit}
+.w.new{background:var(--accent-soft);border-bottom-style:solid;border-radius:3px}
+.gloss{position:sticky;bottom:10px;margin-top:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:grid;gap:2px;z-index:3}
+.gloss b{font-family:var(--display)}
+.textpanel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+.panelfig{width:100%;display:block}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.count{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:5px;margin:8px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:5px;transition:width .3s}
+.intro{color:var(--muted);margin-bottom:8px}
+.prompt{font-size:1.1rem;font-weight:600;margin-bottom:12px;overflow-wrap:anywhere}
+.answers{display:grid;gap:8px}
+.answers.bank{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:600}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.good{background:var(--good-soft);border-color:var(--good)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fill{color:var(--good);border-bottom:3px solid var(--good)}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--muted);text-align:center}
+.typebox{display:flex;gap:8px;flex-wrap:wrap}
+.typebox input,.sentrow input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+.typebox input{flex:1 1 180px}
+.typebox input:focus,.sentrow input:focus,textarea:focus{border-color:var(--accent);outline:none}
+.fb{min-height:1.5em;margin-top:12px}
+.fb .ok{color:var(--good);font-weight:800}
+.fb .no{color:var(--bad);font-weight:800}
+.nav{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.result{text-align:center;display:grid;gap:10px;justify-items:center;padding:8px 0}
+.result .stars svg{width:38px;height:38px}
+.big{font-family:var(--display);font-size:1.5rem;font-weight:700}
+
+/* grammar */
+.explain{display:grid;gap:8px}
+.lng{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.scroll{overflow-x:auto;max-width:100%}
+.eg-box{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin:2px 0}
+
+/* match */
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}
+.matchgrid button{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 11px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.matchgrid button.sel{border-color:var(--accent);background:var(--accent-soft)}
+.matchgrid button.done{border-color:var(--good);background:var(--good-soft);cursor:default}
+
+/* spinner + speaking */
+.spin{font-size:1.15rem;font-weight:700;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:14px;margin:10px 0;min-height:4.2em}
+
+/* writing */
+.sentrow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+.sentrow label{font-weight:800}
+.sentrow .st{grid-column:2;font-size:.9rem}
+.sentrow input{width:100%}
+textarea{width:100%;min-height:190px;resize:vertical;line-height:1.5}
+.checklist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}
+.checklist li{display:flex;gap:8px;align-items:center}
+.checklist .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}
+.checklist li.ok .dot{background:var(--good);border-color:var(--good)}
+.checklist li.ok{color:var(--good);font-weight:700}
+
+@media (max-width:520px){
+  .line{grid-template-columns:minmax(0,1fr)}
+  .line .listen{justify-self:start}
+  .who{justify-self:start}
+  .sentrow{grid-template-columns:minmax(0,1fr)}
+  .sentrow .st{grid-column:1}
+  .matchgrid{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.bar i{transition:none}}
+
+/* Grade 3 version: purple page colours from the textbook, bigger type and pictures. */
+:root{
+  --bg:#f8f3fb; --surface:#ffffff; --ink:#2a1a35; --muted:#5f4c6e; --line:#e1d3ea;
+  --accent:#7b3f98; --accent-ink:#ffffff; --accent-soft:#efe1f6;
+  --green:#d9f0cf; --blue:#d6e8f8; --pink:#fbdcdc;
+  --sun:#e9a23b; --good:#1d8a50; --good-soft:#d9f2e3; --bad:#c0392f; --bad-soft:#fbe0dd;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1325; --surface:#271b35; --ink:#f3eaf8; --muted:#bba8cb; --line:#413055;
+    --accent:#d3a5ea; --accent-ink:#2a1238; --accent-soft:#3a2850;
+    --green:#25402a; --blue:#1d3a52; --pink:#4a2a35;
+    --sun:#f3b55a; --good:#58c68a; --good-soft:#173a2a; --bad:#f08a80; --bad-soft:#442523;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1325; --surface:#271b35; --ink:#f3eaf8; --muted:#bba8cb; --line:#413055;
+  --accent:#d3a5ea; --accent-ink:#2a1238; --accent-soft:#3a2850;
+  --green:#25402a; --blue:#1d3a52; --pink:#4a2a35;
+  --sun:#f3b55a; --good:#58c68a; --good-soft:#173a2a; --bad:#f08a80; --bad-soft:#442523;
+  color-scheme:dark;
+}
+body{font-size:18px}
+.prompt{font-size:1.25rem}
+.opt{padding:12px 16px;font-size:1.05rem}
+.btn{padding:11px 20px;font-size:1.02rem}
+.bigpic{display:block;font-size:4.2rem;line-height:1.15;margin-bottom:6px}
+.plum{width:1em;height:1em;vertical-align:-.12em}
+.heroline{font-size:2rem;letter-spacing:.2em;margin:4px 0 8px}
+.vc .vpic{font-size:3rem;line-height:1.1}
+.vgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.answers.pics{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.opt.picopt{font-size:2.6rem;text-align:center;padding:8px}
+.answers.wordbank{grid-template-columns:repeat(auto-fit,minmax(80px,max-content));gap:10px}
+.built{min-height:3.2rem;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 12px;font-size:1.2rem;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.built span{background:var(--accent-soft);border-radius:8px;padding:2px 9px}
+.built .note{background:none;padding:0;font-weight:400;font-size:.95rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kw{font:inherit;font-weight:800;color:var(--bad);background:none;border:0;border-bottom:3px solid var(--bad);padding:0 2px;cursor:pointer}
+.line.pt{grid-template-columns:76px minmax(0,1fr) auto;align-items:center}
+.ppic{font-size:2.2rem;line-height:1;display:grid;justify-items:center;gap:2px}
+.ppic small{font-size:.8rem;font-weight:800;color:var(--muted)}
+.pbtn{font-size:2.2rem;text-align:center;line-height:1.1;padding:4px}
+.tpic{font-size:1.3rem;line-height:1;display:inline-block}
+.likes{table-layout:fixed;min-width:0}
+.likes th,.likes td{padding:4px 0;text-align:center;border:1px solid var(--line);background:transparent}
+.likes th.nm{width:54px;font-size:.88rem;text-align:left;padding-left:6px}
+.likes thead th,.likes tr:first-child th{background:var(--accent-soft)}
+.face{font-size:1.3rem;line-height:1.3}
+.mine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.mine label{font-weight:800;font-size:1.1rem}
+.mine input{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0;width:11em;max-width:100%}
+.mine input:focus{border-color:var(--accent);outline:none}
+.mine .tail{font-weight:800;font-size:1.1rem}
+.mine .st{flex:1 1 100%}
+@media (max-width:520px){.line.pt{grid-template-columns:56px minmax(0,1fr)}.line.pt .listen{grid-column:2;justify-self:start}.matchgrid{grid-template-columns:1fr 1fr}}
+.who.grandma{background:var(--pink)} .who.dan{background:var(--blue)}
+.line.dl{grid-template-columns:86px minmax(0,1fr) auto}
+@media (max-width:520px){.line.dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+'use strict';
+
+/* ---------- PICTURES ---------- */
+var PLUM='<svg class="plum" viewBox="0 0 40 40" role="img" aria-label="plum"><circle cx="20" cy="23" r="13" fill="#5d2b72"/><path d="M20 10 C20 6 23 4 26 4" stroke="#4a7a2a" stroke-width="2" fill="none"/><ellipse cx="27" cy="6" rx="5" ry="2.6" fill="#5b9a35" transform="rotate(-20 27 6)"/></svg>';
+var PICS={milk:'🥛',tea:'🍵',juice:'🧃',water:'💧',drinks:'🥤',fruits:'🍎',cheese:'🧀',sandwich:'🥪',vegetables:'🥦',plum:PLUM,banana:'🍌',carrot:'🥕',tomato:'🍅',egg:'🥚'};
+
+/* ---------- VOCABULARY: IPA + Russian ---------- */
+var VOCAB=[
+ {g:'Let’s learn (Exercise 1)',tint:'blue',items:[
+  {en:'milk',ipa:'/mɪlk/',ru:'молоко',pic:PICS.milk,ex:'He has milk for breakfast.',core:1},
+  {en:'tea',ipa:'/tiː/',ru:'чай',pic:PICS.tea,ex:'Tea is my favourite drink.',core:1},
+  {en:'juice',ipa:'/dʒuːs/',ru:'сок',pic:PICS.juice,ex:'We drink juice in the afternoon.',core:1},
+  {en:'water',ipa:'/ˈwɔːtə/',ru:'вода',pic:PICS.water,ex:'I drink water every day.',core:1},
+  {en:'drinks',ipa:'/drɪŋks/',ru:'напитки',pic:PICS.drinks,ex:'Milk and juice are healthy drinks.',core:1},
+  {en:'fruits',ipa:'/fruːts/',ru:'фрукты',pic:PICS.fruits,ex:'She eats fruits every day.',core:1},
+  {en:'cheese',ipa:'/tʃiːz/',ru:'сыр',pic:PICS.cheese,ex:'Dan likes cheese.',core:1},
+  {en:'sandwich',ipa:'/ˈsænwɪtʃ/',ru:'бутерброд, сэндвич',pic:PICS.sandwich,ex:'I have a cheese sandwich in my lunch box.',core:1},
+  {en:'vegetables',ipa:'/ˈvedʒtəblz/',ru:'овощи',pic:PICS.vegetables,ex:'I eat vegetables for lunch.',core:1}
+ ]},
+ {g:'Food in the table (Exercise 4)',tint:'pink',items:[
+  {en:'plum',ipa:'/plʌm/',ru:'слива',pic:PLUM,ex:'Dan likes plums.'},
+  {en:'banana',ipa:'/bəˈnɑːnə/',ru:'банан',pic:PICS.banana,ex:'Tina likes bananas.'},
+  {en:'carrot',ipa:'/ˈkærət/',ru:'морковь',pic:PICS.carrot,ex:'Alex likes carrots.'},
+  {en:'tomato',ipa:'/təˈmɑːtəʊ/',ru:'помидор, томат',pic:PICS.tomato,ex:'Tina likes tomatoes.'},
+  {en:'egg',ipa:'/eg/',ru:'яйцо',pic:PICS.egg,ex:'Sofia doesn’t like eggs.'}
+ ]},
+ {g:'Words from the sentences',tint:'green',items:[
+  {en:'breakfast',ipa:'/ˈbrekfəst/',ru:'завтрак',pic:'🍳',ex:'He has milk for breakfast.'},
+  {en:'lunch',ipa:'/lʌntʃ/',ru:'обед',pic:'🍱',ex:'I eat vegetables for lunch.'},
+  {en:'lunch box',ipa:'/ˈlʌntʃ bɒks/',ru:'контейнер для обеда',pic:'🍱',ex:'I have a sandwich in my lunch box.'},
+  {en:'to eat',ipa:'/iːt/',ru:'есть, кушать',pic:'🍽️',ex:'I eat vegetables.'},
+  {en:'to drink',ipa:'/drɪŋk/',ru:'пить',pic:'🥤',ex:'We drink juice.'},
+  {en:'to have',ipa:'/hæv/',ru:'есть, пить (о еде); иметь',pic:'🤲',ex:'I have a cheese sandwich.'},
+  {en:'to like',ipa:'/laɪk/',ru:'любить, нравиться',pic:'👍',ex:'I like tea.'},
+  {en:'healthy',ipa:'/ˈhelθi/',ru:'здоровый, полезный',pic:'💪',ex:'Milk and juice are healthy drinks.'},
+  {en:'favourite',ipa:'/ˈfeɪvərɪt/',ru:'любимый',pic:'⭐',ex:'Tea is my favourite drink.'},
+  {en:'every day',ipa:'/ˈevri deɪ/',ru:'каждый день',pic:'📅',ex:'She eats fruits every day.'},
+  {en:'in the afternoon',ipa:'/ɪn ðɪ ˌɑːftəˈnuːn/',ru:'днём, после обеда',pic:'🌤️',ex:'We drink juice in the afternoon.'}
+ ]},
+ {g:'Page 15: Stay healthy',tint:'green',items:[
+  {en:'healthy food',ipa:'/ˈhelθi fuːd/',ru:'полезная еда',pic:'🥗',ex:'Fish and eggs are healthy food.'},
+  {en:'fish',ipa:'/fɪʃ/',ru:'рыба',pic:'🐟',ex:'It’s fish and eggs.'},
+  {en:'nuts',ipa:'/nʌts/',ru:'орехи',pic:'🥜',ex:'It’s nuts and plums.'},
+  {en:'apple',ipa:'/ˈæpl/',ru:'яблоко',pic:'🍎',ex:'I have an apple for breakfast.'},
+  {en:'pizza',ipa:'/ˈpiːtsə/',ru:'пицца',pic:'🍕',ex:'I like pizza so much.'},
+  {en:'chips',ipa:'/tʃɪps/',ru:'картофель фри, чипсы',pic:'🍟',ex:'I like pizza and chips.'},
+  {en:'strong',ipa:'/strɒŋ/',ru:'сильный',pic:'🏋️',ex:'Healthy food makes you strong.'},
+  {en:'weak',ipa:'/wiːk/',ru:'слабый',pic:'😓',ex:'Pizza and chips make you weak.'},
+  {en:'because',ipa:'/bɪˈkɒz/',ru:'потому что',pic:'💡',ex:'Because it makes you strong.'},
+  {en:'why',ipa:'/waɪ/',ru:'почему',pic:'❓',ex:'Why is it healthy?'},
+  {en:'it’s a pity',ipa:'/ɪts ə ˈpɪti/',ru:'жаль, как жаль',pic:'😞',ex:'It’s a pity. I like pizza so much.'},
+  {en:'so much',ipa:'/səʊ mʌtʃ/',ru:'так сильно, очень',pic:'❤️',ex:'I like pizza so much.'},
+  {en:'grandma',ipa:'/ˈɡrænmɑː/',ru:'бабушка',pic:'👵',ex:'Grandma: Do you eat healthy food, Dan?'}
+ ]}
+];
+var PICWORDS=[];
+VOCAB[0].items.concat(VOCAB[1].items).forEach(function(w){if(w.en!=='drinks')PICWORDS.push(w)});
+var LISTENWORDS=PICWORDS.filter(function(w){return w.en!=='plum'&&w.en!=='water'});
+var GLX={};
+VOCAB.forEach(function(g){g.items.forEach(function(w){GLX[w.en]=[w.ipa,w.ru]})});
+GLX['cheese sandwich']=['/tʃiːz ˈsænwɪtʃ/','бутерброд с сыром'];
+
+var SOUND=[
+ {en:'ball',ipa:'/bɔːl/',ru:'мяч',pic:'⚽'},
+ {en:'small',ipa:'/smɔːl/',ru:'маленький',pic:'🐜'},
+ {en:'tall',ipa:'/tɔːl/',ru:'высокий',pic:'🦒'},
+ {en:'talk',ipa:'/tɔːk/',ru:'разговаривать',pic:'🗣️'},
+ {en:'walk',ipa:'/wɔːk/',ru:'ходить, гулять',pic:'🚶'}
+];
+
+var SENT7=[
+ {t:'I eat <b>vegetables</b> for lunch.',k:'vegetables',pic:'🥦'},
+ {t:'He has <b>milk</b> for breakfast.',k:'milk',pic:'🥛'},
+ {t:'She eats <b>fruits</b> every day.',k:'fruits',pic:'🍎'},
+ {t:'We drink <b>juice</b> in the afternoon.',k:'juice',pic:'🧃'},
+ {t:'I have a <b>cheese sandwich</b> in my lunch box.',k:'cheese sandwich',pic:'🥪'},
+ {t:'<b>Tea</b> is my favourite drink.',k:'tea',pic:'🍵'},
+ {t:'Milk and juice are healthy <b>drinks</b>.',k:'drinks',pic:'🥤'}
+];
+
+/* ---------- QUIZ ITEMS ---------- */
+var Q_SORT=(function(){
+ var d=[['milk','drink'],['tea','drink'],['juice','drink'],['water','drink'],['fruits','food'],['cheese','food'],['sandwich','food'],['vegetables','food'],['egg','food'],['banana','food']];
+ return d.map(function(p){var w=PICWORDS.filter(function(x){return x.en===p[0]})[0];
+  return {pic:w.pic,q:'<b>'+p[0]+'</b>: is it a drink or food?<br><span class="note">Это напиток или еда?</span>',opts:['drink','food'],a:p[1],fixed:1,say:p[0],
+   ex:p[0]+' = '+w.ru+'. '+(p[1]==='drink'?'We drink it. It is a drink.':'We eat it. It is food.')}});
+})();
+function lookItems(){
+ return shuffle(PICWORDS).slice(0,8).map(function(w){
+  var others=shuffle(PICWORDS.filter(function(x){return x!==w})).slice(0,2);
+  return {pic:w.pic,q:'What is it?<br><span class="note">Что это?</span>',opts:[w.en].concat(others.map(function(x){return x.en})),a:w.en,say:w.en,ex:w.en+' = '+w.ru+'.'};
+ });
+}
+function listenItems(){
+ return shuffle(LISTENWORDS).slice(0,6).map(function(w){
+  var others=shuffle(LISTENWORDS.filter(function(x){return x!==w})).slice(0,2);
+  return {q:'Press Listen. Choose the picture.<br><span class="note">Нажми Listen и выбери картинку.</span>',opts:[w.pic].concat(others.map(function(x){return x.pic})),a:w.pic,say:w.en,picopts:1,ex:w.en+' = '+w.ru+'.'};
+ });
+}
+function ruItems(){
+ var pool=PICWORDS.concat(VOCAB[2].items.slice(0,7)),out=[];
+ shuffle(pool).slice(0,8).forEach(function(w,i){
+  var others=shuffle(pool.filter(function(x){return x!==w})).slice(0,2);
+  if(i%2===0)out.push({q:'Choose the Russian word for <b>'+w.en+'</b>.<br><span class="note">Выбери русское слово.</span>',opts:[w.ru].concat(others.map(function(x){return x.ru})),a:w.ru,say:w.en,ex:w.en+' '+w.ipa+' = '+w.ru});
+  else out.push({q:'Which English word means <b>'+w.ru+'</b>?<br><span class="note">Выбери английское слово.</span>',opts:[w.en].concat(others.map(function(x){return x.en})),a:w.en,ex:w.en+' '+w.ipa+' = '+w.ru});
+ });
+ return out;
+}
+function spellItems(){
+ var ws=['milk','tea','egg','plum','juice','water','cheese','banana'];
+ return ws.map(function(k){var w=PICWORDS.filter(function(x){return x.en===k})[0];
+  return {pic:w.pic,q:'Write the word: ____<br><span class="note">Напиши слово.</span>',type:'type',acc:[k],a:k,say:k,ex:k+' '+w.ipa+' = '+w.ru};});
+}
+var Q_POINT=[
+ {q:'“I eat <b>vegetables</b> for lunch.”<br><span class="note">Point to the picture. Покажи картинку.</span>',opts:['🥦','🍎','🥛'],a:'🥦',picopts:1,ex:'vegetables = овощи'},
+ {q:'“He has <b>milk</b> for breakfast.”<br><span class="note">Point to the picture.</span>',opts:['🥛','🍵','🧀'],a:'🥛',picopts:1,ex:'milk = молоко'},
+ {q:'“She eats <b>fruits</b> every day.”<br><span class="note">Point to the picture.</span>',opts:['🍎','🥦','🥪'],a:'🍎',picopts:1,ex:'fruits = фрукты'},
+ {q:'“We drink <b>juice</b> in the afternoon.”<br><span class="note">Point to the picture.</span>',opts:['🧃','💧','🥛'],a:'🧃',picopts:1,ex:'juice = сок'},
+ {q:'“I have a <b>cheese sandwich</b> in my lunch box.”<br><span class="note">Point to the picture.</span>',opts:['🥪','🍎','🍵'],a:'🥪',picopts:1,ex:'cheese sandwich = бутерброд с сыром'},
+ {q:'“<b>Tea</b> is my favourite drink.”<br><span class="note">Point to the picture.</span>',opts:['🍵','🥛','🧃'],a:'🍵',picopts:1,ex:'tea = чай'},
+ {q:'“Milk and juice are healthy <b>drinks</b>.”<br><span class="note">Point to the pictures.</span>',opts:['🥛 🧃','🍎 🥦','🧀 🥪'],a:'🥛 🧃',picopts:1,ex:'milk and juice are drinks = напитки'}
+];
+var Q_VERBS=[
+ {q:'I ____ vegetables for lunch.',opts:['eat','drink','has'],a:'eat',fixed:1,blank:1,ex:'We <b>eat</b> food. · Еда: глагол eat.'},
+ {q:'We ____ juice in the afternoon.',opts:['eat','drink','has'],a:'drink',fixed:1,blank:1,ex:'We <b>drink</b> drinks. · Напитки: глагол drink.'},
+ {q:'He ____ milk for breakfast.',opts:['have','has','eat'],a:'has',fixed:1,blank:1,ex:'He / she + <b>has</b>.'},
+ {q:'She ____ fruits every day.',opts:['eat','eats','drink'],a:'eats',fixed:1,blank:1,ex:'He / she + <b>eats</b> (add -s).'},
+ {q:'I ____ a cheese sandwich in my lunch box.',opts:['have','has','drink'],a:'have',fixed:1,blank:1,ex:'I / we / you / they + <b>have</b>.'},
+ {q:'They ____ tea. It is their favourite drink.',opts:['drink','drinks','eats'],a:'drink',fixed:1,blank:1,ex:'They + <b>drink</b> (no -s).'},
+ {q:'She ____ tea for breakfast.',opts:['have','has','eat'],a:'has',fixed:1,blank:1,ex:'She + <b>has</b>.'},
+ {q:'We eat sandwiches, but we ____ water.',opts:['eat','drink','has'],a:'drink',fixed:1,blank:1,ex:'Water is a drink: we <b>drink</b> it.'}
+];
+var Q_SOUND=[
+ [['small'],['milk','tea']],[['tall'],['egg','juice']],[['walk'],['plum','cheese']],[['talk'],['lunch','carrot']],[['water'],['banana','sandwich']],[['ball'],['fruits','drinks']]
+].map(function(p){return {q:'Which word has the sound <b>/ɔː/</b> like in <b>ball</b>?<br><span class="note">В каком слове звук /ɔː/?</span>',opts:p[0].concat(p[1]),a:p[0][0],say:p[0][0],ex:p[0][0]+' has the long sound /ɔː/.'}});
+var Q_LIKES=[
+ {q:'Dan likes plums and cheese. He ____ like milk.',opts:['doesn’t','don’t','not'],a:'doesn’t',fixed:1,blank:1,ex:'He / she + <b>doesn’t</b> like. · Без -s!'},
+ {q:'Tina likes bananas and tomatoes. She ____ like plums.',opts:['doesn’t','don’t','isn’t'],a:'doesn’t',fixed:1,blank:1,ex:'She + <b>doesn’t</b> like.'},
+ {q:'Alex ____ carrots and bananas.',opts:['likes','like','doesn’t like'],a:'likes',fixed:1,blank:1,ex:'Alex = he. He + <b>likes</b> (-s).'},
+ {q:'Sofia ____ eggs.',opts:['likes','doesn’t like','don’t like'],a:'doesn’t like',fixed:1,blank:1,ex:'Sofia = she. She <b>doesn’t like</b> eggs (sad face).'},
+ {q:'I ____ tea. I don’t like milk.',opts:['like','likes','doesn’t like'],a:'like',fixed:1,blank:1,ex:'I + <b>like</b> (no -s).'},
+ {q:'My friends ____ cheese.',opts:['like','likes','doesn’t like'],a:'like',fixed:1,blank:1,ex:'They / friends + <b>like</b>.'},
+ {q:'Tina ____ milk. (sad face)',opts:['doesn’t like','don’t like','likes'],a:'doesn’t like',fixed:1,blank:1,ex:'Tina has a sad face for milk: she <b>doesn’t like</b> it.'},
+ {q:'We ____ vegetables. They are healthy.',opts:['like','likes','doesn’t like'],a:'like',fixed:1,blank:1,ex:'We + <b>like</b>.'}
+];
+var Q_WHO=[
+ {q:'Look at the table. Who likes <b>tomatoes</b>?',opts:['Tina','Dan','Alex'],a:'Tina',fixed:1,ex:'Tina has a happy face for tomatoes.'},
+ {q:'Who doesn’t like <b>milk</b>?',opts:['Dan and Tina','Sofia','Alex and Sofia'],a:'Dan and Tina',fixed:1,ex:'Dan and Tina have sad faces for milk. Sofia likes milk.'},
+ {q:'Who likes <b>bananas</b>?',opts:['Dan and Sofia','Tina and Alex','Dan and Alex'],a:'Tina and Alex',fixed:1,ex:'Tina and Alex have happy faces for bananas.'},
+ {q:'Who doesn’t like <b>eggs</b>?',opts:['Alex and Sofia','Dan and Tina','Tina and Sofia'],a:'Alex and Sofia',fixed:1,ex:'Alex and Sofia have sad faces for eggs.'},
+ {q:'Who likes <b>cheese</b>?',opts:['Dan and Sofia','Tina and Alex','Alex and Sofia'],a:'Dan and Sofia',fixed:1,ex:'Dan and Sofia have happy faces for cheese.'},
+ {q:'Who doesn’t like <b>juice</b>?',opts:['Dan','Sofia','Alex'],a:'Sofia',fixed:1,ex:'Sofia has a sad face for juice.'},
+ {q:'Who likes <b>carrots</b>?',opts:['Alex','Tina','Sofia'],a:'Alex',fixed:1,ex:'Only Alex has a happy face for carrots.'},
+ {q:'Who doesn’t like <b>plums</b>?',opts:['Dan','Tina','Alex'],a:'Tina',fixed:1,ex:'Tina has a sad face for plums. Dan likes plums.'}
+];
+var SCR=[
+ {s:'I eat vegetables for lunch.',pic:'🥦'},
+ {s:'He has milk for breakfast.',pic:'🥛'},
+ {s:'She eats fruits every day.',pic:'🍎'},
+ {s:'We drink juice in the afternoon.',pic:'🧃'},
+ {s:'Tea is my favourite drink.',pic:'🍵'},
+ {s:'I have a cheese sandwich in my lunch box.',pic:'🥪'}
+];
+
+var Q_BF=[
+ {q:'What do you ____ for breakfast?',opts:['have','has','is'],a:'have',fixed:1,blank:1,ex:'<b>What do you have</b> for breakfast? · Что ты ешь на завтрак?'},
+ {q:'I ____ tea and a sandwich for breakfast.',opts:['have','has','am'],a:'have',fixed:1,blank:1,ex:'I + <b>have</b>.'},
+ {pic:'🍵🥪',q:'What do you have for breakfast?',opts:['I have tea and a sandwich.','I have milk and an apple.','I have juice and cheese.'],a:'I have tea and a sandwich.',ex:'tea = чай, sandwich = бутерброд'},
+ {pic:'🥛🍎',q:'What do you have for breakfast?',opts:['I have tea and a sandwich.','I have milk and an apple.','I have juice and cheese.'],a:'I have milk and an apple.',ex:'milk = молоко, apple = яблоко'},
+ {pic:'🍳🥛',q:'What do you have for breakfast?',opts:['I have an egg and milk.','I have tea and a sandwich.','I have juice and an apple.'],a:'I have an egg and milk.',ex:'egg = яйцо, milk = молоко'},
+ {pic:'🧃🧀',q:'What do you have for breakfast?',opts:['I have juice and cheese.','I have an egg and milk.','I have tea and an apple.'],a:'I have juice and cheese.',ex:'juice = сок, cheese = сыр'},
+ {q:'I have ____ egg and a glass of milk.',opts:['a','an','the'],a:'an',fixed:1,blank:1,ex:'<b>an</b> before a vowel sound: an egg, an apple.'},
+ {q:'I have ____ sandwich and a plum.',opts:['a','an','the'],a:'a',fixed:1,blank:1,ex:'<b>a</b> before a consonant sound: a sandwich, a plum.'}
+];
+function ruItems2(){
+ var pool=VOCAB[3].items,out=[];
+ shuffle(pool).slice(0,8).forEach(function(w,i){
+  var others=shuffle(pool.filter(function(x){return x!==w})).slice(0,2);
+  if(i%2===0)out.push({q:'Choose the Russian word for <b>'+w.en+'</b>.<br><span class="note">Выбери русское слово.</span>',opts:[w.ru].concat(others.map(function(x){return x.ru})),a:w.ru,say:w.en,ex:w.en+' '+w.ipa+' = '+w.ru});
+  else out.push({q:'Which English word means <b>'+w.ru+'</b>?<br><span class="note">Выбери английское слово.</span>',opts:[w.en].concat(others.map(function(x){return x.en})),a:w.en,ex:w.en+' '+w.ipa+' = '+w.ru});
+ });
+ return out;
+}
+var DLG=[
+ ['Grandma','Do you eat healthy food, Dan?'],
+ ['Dan','What is healthy food?'],
+ ['Grandma','It’s fish and eggs. It’s nuts and plums.'],
+ ['Dan','Why is it healthy?'],
+ ['Grandma','Because it makes you strong.'],
+ ['Dan','I like pizza and chips. Are they healthy?'],
+ ['Grandma','No, they are not. They make you weak.'],
+ ['Dan','It’s a pity. I like pizza so much.']
+];
+var TAPKEYS={healthy:'healthy',fish:'fish',eggs:'egg',nuts:'nuts',plums:'plum',strong:'strong',weak:'weak',because:'because',why:'why',pizza:'pizza',chips:'chips',pity:'it’s a pity',much:'so much'};
+var Q_HEALTHY=[
+ {q:'What is healthy food, says Grandma?',opts:['Fish, eggs, nuts and plums.','Pizza and chips.','Sweets and cake.'],a:'Fish, eggs, nuts and plums.',ex:'“It’s fish and eggs. It’s nuts and plums.”'},
+ {q:'Why is healthy food good?',opts:['Because it makes you strong.','Because it makes you weak.','Because it is cheap.'],a:'Because it makes you strong.',ex:'“Because it makes you strong.”'},
+ {q:'What does Dan like?',opts:['Pizza and chips.','Fish and nuts.','Plums and eggs.'],a:'Pizza and chips.',ex:'“I like pizza and chips.”'},
+ {q:'Are pizza and chips healthy?',opts:['No, they are not. They make you weak.','Yes, they are. They make you strong.','No, they are not. They make you strong.'],a:'No, they are not. They make you weak.',ex:'“No, they are not. They make you weak.”'},
+ {q:'What does Dan say at the end?',opts:['It’s a pity. I like pizza so much.','I like fish so much.','I don’t like pizza.'],a:'It’s a pity. I like pizza so much.',ex:'It’s a pity = жаль.'},
+ {q:'Which word means <b>сильный</b>?',opts:['strong','weak','healthy'],a:'strong',ex:'strong = сильный, weak = слабый'}
+];
+var Q_WHY=[
+ {q:'“Why is it healthy?” – ____ it makes you strong.',opts:['Because','Why','But'],a:'Because',fixed:1,blank:1,ex:'<b>Why?</b> — <b>Because …</b> · Почему? — Потому что …'},
+ {q:'____ is it healthy? – Because it makes you strong.',opts:['Why','Because','Who'],a:'Why',fixed:1,blank:1,ex:'<b>Why</b> = почему.'},
+ {q:'Are they healthy? – No, they ____ not.',opts:['are','is','do'],a:'are',fixed:1,blank:1,ex:'<b>Are</b> they …? – No, they <b>are not</b>.'},
+ {q:'Is it healthy? – Yes, it ____.',opts:['is','are','does'],a:'is',fixed:1,blank:1,ex:'<b>Is</b> it …? – Yes, it <b>is</b>.'},
+ {q:'Fish and nuts make you ____.',opts:['strong','weak','pity'],a:'strong',fixed:1,blank:1,ex:'Healthy food makes you <b>strong</b>.'},
+ {q:'Pizza and chips make you ____.',opts:['weak','strong','healthy'],a:'weak',fixed:1,blank:1,ex:'Pizza and chips make you <b>weak</b>.'},
+ {q:'Do you eat healthy food? – Yes, I ____.',opts:['do','am','have'],a:'do',fixed:1,blank:1,ex:'<b>Do</b> you …? – Yes, I <b>do</b>.'}
+];
+var Q_DD=[
+ {q:'Nick ____ eat pizza.',opts:['don’t','doesn’t'],a:'doesn’t',fixed:1,blank:1,ex:'Nick = he → <b>doesn’t</b>.'},
+ {q:'Alex ____ drink milk.',opts:['don’t','doesn’t'],a:'doesn’t',fixed:1,blank:1,ex:'Alex = he → <b>doesn’t</b>.'},
+ {q:'Tim and Ann ____ like tea.',opts:['don’t','doesn’t'],a:'don’t',fixed:1,blank:1,ex:'Tim and Ann = they → <b>don’t</b>.'},
+ {q:'Sofia ____ eat apples.',opts:['don’t','doesn’t'],a:'doesn’t',fixed:1,blank:1,ex:'Sofia = she → <b>doesn’t</b>.'},
+ {q:'I ____ like tomatoes.',opts:['don’t','doesn’t'],a:'don’t',fixed:1,blank:1,ex:'I → <b>don’t</b>.'},
+ {q:'You ____ drink juice.',opts:['don’t','doesn’t'],a:'don’t',fixed:1,blank:1,ex:'You → <b>don’t</b>.'},
+ {q:'Sofia doesn’t ____ apples.',opts:['eat','eats','eating'],a:'eat',fixed:1,blank:1,ex:'After doesn’t / don’t the verb has <b>no -s</b>: doesn’t <b>eat</b>.'},
+ {q:'Tim and Ann don’t ____ tea.',opts:['like','likes','liking'],a:'like',fixed:1,blank:1,ex:'After don’t we use the base verb: don’t <b>like</b>.'}
+];
+var SCR2=[
+ {s:'Nick doesn’t eat pizza.',pic:'🍕'},
+ {s:'Alex doesn’t drink milk.',pic:'🥛'},
+ {s:'Tim and Ann don’t like tea.',pic:'🍵'},
+ {s:'Sofia doesn’t eat apples.',pic:'🍎'},
+ {s:'I don’t like tomatoes.',pic:'🍅'},
+ {s:'You don’t drink juice.',pic:'🧃'}
+];
+var FAMROWS=[['w1','My mother likes ','.','fish'],['w2','My father likes ','.','tea'],['w3','My mother doesn’t like ','.','chips'],['w4','My father doesn’t like ','.','milk']];
+var FOODS=['pizza','chips','nuts','sweets','lamb','apple','apples','banana','bananas','plum','plums','pear','pears','carrot','carrots','tomato','tomatoes','potato','potatoes','cucumber','cucumbers','egg','eggs','cheese','milk','tea','juice','water','sandwich','sandwiches','fruit','fruits','vegetable','vegetables','bread','butter','soup','cake','cereal','porridge','pancakes','yoghurt','honey','rice','pasta','meat','fish','chicken','salad','sausage','sausages','cocoa','coffee','orange','oranges','grapes','cherries'];
+var CHIPS=['milk','tea','juice','water','cheese','banana','plum','carrot','tomato','egg','sandwich','fruits','vegetables'];
+var TBL_FOODS=['plum','banana','juice','milk','carrot','tomato','cheese','egg'];
+var TBL={Dan:{plum:1,milk:0,tomato:0,cheese:1},Tina:{plum:0,banana:1,milk:0,tomato:1},Alex:{banana:1,carrot:1,tomato:0,egg:0},Sofia:{juice:0,milk:1,cheese:1,egg:0}};
+
+/* ---------- HELPERS ---------- */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().replace(/’/g,"'").replace(/[.!?,;]+$/,'').replace(/\s+/g,' ').trim()}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+var S={name:'',q:{}};
+try{var raw=localStorage.getItem('uf6-quest');if(raw){var o=JSON.parse(raw);if(o&&o.q)S=o}}catch(e){}
+function save(){try{localStorage.setItem('uf6-quest',JSON.stringify(S))}catch(e){}}
+function totalXP(){var t=0;for(var k in S.q)t+=S.q[k].pts;return t}
+var app=document.getElementById('app');
+var canSay=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function listenBtn(t){return canSay?'<button class="listen" type="button" data-say="'+esc(t)+'" aria-label="Listen">Listen</button>':''}
+function rate(c,t){var p=t?c/t:0;return p>=.85?3:p>=.6?2:1}
+function starsSVG(n){var s='';for(var i=0;i<3;i++)s+='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="'+(i<n?'star-on':'star-off')+'" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';return '<span class="stars" role="img" aria-label="'+n+' of 3 stars">'+s+'</span>'}
+function tri(en,ro,ru){return '<div class="lng"><span class="lang" style="background:var(--green)">EN</span><span>'+en+'</span></div><div class="lng"><span class="lang">RO</span><span>'+ro+'</span></div><div class="lng"><span class="lang ru">RU</span><span>'+ru+'</span></div>'}
+function mk(root,cls,html){var d=document.createElement('section');d.className=cls||'card';if(html)d.innerHTML=html;root.appendChild(d);return d}
+function copyText(text,btn,host){
+ var label=btn.textContent;
+ function ok(){btn.textContent='Copied';setTimeout(function(){btn.textContent=label},1600)}
+ function fallback(){
+  var t=host.querySelector('textarea.copybox');
+  if(!t){t=document.createElement('textarea');t.className='copybox';t.readOnly=true;t.style.minHeight='110px';t.style.marginTop='8px';host.appendChild(t)}
+  t.value=text;t.focus();t.select();btn.textContent='Select and copy the text below';
+ }
+ try{navigator.clipboard.writeText(text).then(ok,fallback)}catch(e){fallback()}
+}
+
+/* ---------- QUIZ ENGINE ---------- */
+function quiz(root,id,title,items,intro){
+ var card=mk(root,'card quiz');card.id='q-'+id;
+ var list,i,pts,c,tries;
+ function start(){list=typeof items==='function'?items():items;i=0;pts=0;c=0;step()}
+ function step(){
+  if(i>=list.length)return finish();
+  var it=list[i];tries=0;
+  var opts=it.type?null:(it.fixed?it.opts.slice():shuffle(it.opts));
+  var maxT=opts?Math.min(2,opts.length-1):2;
+  var acc=(it.acc||[it.a]).map(norm);
+  card.innerHTML='<div class="qhead"><h3>'+title+'</h3><span class="count">'+(i+1)+' / '+list.length+'</span></div><div class="bar"><i style="width:'+(i/list.length*100)+'%"></i></div>'+(intro&&i===0?'<p class="intro">'+intro+'</p>':'')+'<p class="prompt"></p><div class="answers'+(it.blank&&opts&&opts.length>3?' bank':'')+(it.picopts?' pics':'')+'"></div><div class="fb" role="status" aria-live="polite"></div><div class="nav"></div>';
+  var prompt=card.querySelector('.prompt'),ans=card.querySelector('.answers'),fb=card.querySelector('.fb'),nav=card.querySelector('.nav');
+  function showQ(f){var h=it.blank||it.type?it.q.replace('____',f?'<b class="fill">'+f+'</b>':'<span class="blank">&nbsp;</span>'):it.q;prompt.innerHTML=(it.pic?'<span class="bigpic">'+it.pic+'</span>':'')+h}
+  showQ();
+  if(it.say)nav.innerHTML=listenBtn(it.say);
+  function lock(){ans.querySelectorAll('button,input').forEach(function(b){b.disabled=true})}
+  function award(){var p=tries===0?10:tries===1?5:0;pts+=p;if(tries===0)c++;return p}
+  function next(){
+   var last=i===list.length-1;
+   nav.insertAdjacentHTML('beforeend','<button class="btn" type="button">'+(last?'See my score':'Next')+'</button>');
+   var b=nav.querySelector('.btn');b.focus();b.onclick=function(){i++;step()};
+  }
+  function right(shown){var p=award();showQ(shown);fb.innerHTML='<span class="ok">Correct!'+(p?' +'+p+' XP':'')+'</span> '+(it.ex||'');lock();next()}
+  function reveal(){showQ(it.a);fb.innerHTML='<span class="no">Not quite.</span> The answer is <b>'+it.a+'</b>. '+(it.ex||'');lock();
+   ans.querySelectorAll('button.opt').forEach(function(b){if(acc.indexOf(norm(b.textContent))>-1)b.classList.add('good')});next()}
+  if(opts){
+   opts.forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='opt'+(it.picopts?' picopt':'');b.textContent=o;
+    b.onclick=function(){
+     if(acc.indexOf(norm(o))>-1){b.classList.add('good');right(o)}
+     else{b.classList.add('bad','shake');b.disabled=true;tries++;
+      if(tries>=maxT)reveal();else fb.innerHTML='<span class="no">Try again.</span> You can still earn 5 XP.'}
+    };
+    ans.appendChild(b);
+   });
+  }else{
+   ans.className='typebox';
+   ans.innerHTML='<input type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Your answer" placeholder="Type the word"><button class="btn" type="button">Check</button>';
+   var inp=ans.querySelector('input'),go=ans.querySelector('button');
+   function check(){
+    var v=norm(inp.value);if(!v)return;
+    if(acc.indexOf(v)>-1){right(it.a||it.acc[0])}
+    else{tries++;inp.classList.add('shake');
+     if(tries>=2){it.a=it.a||it.acc[0];reveal()}
+     else{fb.innerHTML='<span class="no">Try again.</span> Hint: '+(it.hint||('it starts with “'+acc[0].charAt(0)+'” and has '+acc[0].length+' letters.'));inp.select()}}
+   }
+   go.onclick=check;inp.onkeydown=function(e){if(e.key==='Enter')check()};
+   inp.focus();
+  }
+ }
+ function finish(){
+  var rec=S.q[id];if(!rec||pts>=rec.pts){S.q[id]={pts:pts,c:c,t:list.length};save()}
+  card.innerHTML='<div class="result"><h3>'+title+'</h3>'+starsSVG(rate(c,list.length))+'<div class="big">'+c+' of '+list.length+' right the first time</div><p class="note">+'+pts+' XP this round. Best round: '+S.q[id].pts+' XP.</p><button class="btn" type="button">Play again</button></div>';
+  card.querySelector('.btn').onclick=start;
+  refreshHud();
+ }
+ start();
+}
+
+
+/* ---------- LESSON SIX BLOCKS ---------- */
+function ru2(en,ruText){return '<div class="lng"><span class="lang" style="background:var(--green)">EN</span><span>'+en+'</span></div><div class="lng"><span class="lang ru">RU</span><span>'+ruText+'</span></div>'}
+function plain(h){return h.replace(/<[^>]+>/g,'')}
+
+function vocabBlock(root,only,title){
+ var card=mk(root,'card','<h2>'+(title||'New words')+'</h2><p class="note">Look, listen and read. Press Listen to hear each word.<br>Смотри, слушай и читай. Нажми Listen, чтобы услышать слово.</p><div class="row-wrap" style="margin-top:8px"><button class="btn ghost small" type="button" id="cover">Test myself: hide Russian</button></div><div id="vg"></div>');
+ var vg=card.querySelector('#vg');
+ VOCAB.forEach(function(gr,gi){if(only&&only.indexOf(gi)<0)return;
+  var colour={green:'var(--green)',blue:'var(--blue)',pink:'var(--pink)'}[gr.tint];
+  var h='<div class="grouphead"><i style="background:'+colour+'"></i><h3>'+gr.g+'</h3></div><div class="vgrid">';
+  gr.items.forEach(function(w){
+   h+='<div class="vc"><span class="vpic" aria-hidden="true">'+w.pic+'</span><div class="row-wrap" style="justify-content:space-between"><span class="en">'+w.en+'</span>'+listenBtn(w.en)+'</div><span class="ipa">'+w.ipa+'</span><div class="tr"><span class="lang ru">RU</span><span>'+w.ru+'</span></div><span class="eg">'+w.ex+'</span></div>';
+  });
+  vg.insertAdjacentHTML('beforeend',h+'</div>');
+ });
+ var btn=card.querySelector('#cover'),covered=false;
+ btn.onclick=function(){
+  covered=!covered;
+  vg.querySelectorAll('.vc').forEach(function(v){v.classList.toggle('cover',covered);v.classList.remove('shown')});
+  btn.textContent=covered?'Show Russian again':'Test myself: hide Russian';
+ };
+ vg.addEventListener('click',function(e){var v=e.target.closest('.vc.cover');if(v&&!e.target.closest('.listen'))v.classList.toggle('shown')});
+}
+
+function matchGame(root){
+ var card=mk(root,'card');var lang='en';
+ function round(){
+  var pool=shuffle(PICWORDS).slice(0,6),right=shuffle(pool),sel=null,done=0,first=0,missed={};
+  card.innerHTML='<h3>Match the picture and the word</h3><p class="note">Tap a picture, then tap its word. Нажми картинку, потом слово. 5 points for every first try.</p><div class="row-wrap" style="margin-top:8px"><button class="chip'+(lang==='en'?' on':'')+'" data-l="en" type="button">English words</button><button class="chip'+(lang==='ru'?' on':'')+'" data-l="ru" type="button">Русские слова</button></div><div class="matchgrid"></div><div class="fb" role="status" aria-live="polite"></div>';
+  var grid=card.querySelector('.matchgrid'),fb=card.querySelector('.fb');
+  pool.forEach(function(w,i){
+   var l=document.createElement('button');l.type='button';l.innerHTML=w.pic;l.className='pbtn';l.dataset.k=w.en;l.dataset.side='l';l.style.gridColumn='1';l.setAttribute('aria-label','picture');grid.appendChild(l);
+   var r=document.createElement('button');r.type='button';r.textContent=right[i][lang];r.dataset.k=right[i].en;r.dataset.side='r';r.style.gridColumn='2';grid.appendChild(r);
+  });
+  grid.addEventListener('click',function(e){
+   var b=e.target.closest('button');if(!b||b.classList.contains('done'))return;
+   if(b.dataset.side==='l'){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');if(canSay)say(b.dataset.k);return}
+   if(!sel)return;
+   if(sel.dataset.k===b.dataset.k){
+    sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');
+    if(!missed[sel.dataset.k])first++;
+    sel=null;done++;
+    if(done===6){
+     var p=first*5,rec=S.q.match;if(!rec||p>=rec.pts){S.q.match={pts:p,c:first,t:6};save()}
+     fb.innerHTML='<div class="result">'+starsSVG(rate(first,6))+'<div class="big">'+first+' of 6 on the first try (+'+p+' points)</div><button class="btn" type="button" id="again">New round</button></div>';
+     fb.querySelector('#again').onclick=round;refreshHud();
+    }
+   }else{
+    missed[sel.dataset.k]=true;b.classList.add('shake');sel.classList.add('shake');
+    var s2=sel;setTimeout(function(){b.classList.remove('shake');s2.classList.remove('shake')},350);
+    fb.innerHTML='<span class="no">Not that one. Try again.</span>';
+   }
+  });
+  card.querySelectorAll('[data-l]').forEach(function(c){c.onclick=function(){lang=c.dataset.l;round()}});
+ }
+ round();
+}
+
+function pointBlock(root){
+ var card=mk(root,'card','<h2>Read and point</h2><p class="note">Read the sentences. Tap a <b>red word</b> to see it in Russian. Читай предложения. Нажми на красное слово, чтобы увидеть перевод.</p><div class="dialogue">'+SENT7.map(function(s,i){
+  var t=s.t.replace(/<b>([^<]+)<\/b>/,function(m,w){return '<button type="button" class="kw" data-k="'+s.k+'">'+w+'</button>'});
+  return '<div class="line pt"><span class="ppic" aria-hidden="true"><small>'+(i+1)+'</small>'+s.pic+'</span><p class="say">'+t+'</p>'+listenBtn(plain(s.t))+'</div>';
+ }).join('')+'</div><div class="gloss hidden" role="status" aria-live="polite"></div>');
+ var g=card.querySelector('.gloss');
+ card.addEventListener('click',function(e){
+  var w=e.target.closest('.kw');if(!w)return;
+  var k=w.dataset.k,x=GLX[k];
+  g.innerHTML='<b>'+k+'</b><span>'+x[0]+'</span><span><span class="lang ru">RU</span> '+x[1]+'</span>';
+  g.classList.remove('hidden');
+  if(canSay)say(k);
+ });
+}
+function verbsCard(root){
+ mk(root,'card','<h2>eat, drink, have</h2><div class="scroll"><table><tr><th>Word</th><th>Russian</th><th>Example</th></tr>'+
+  '<tr><td><b>eat</b> / <b>eats</b></td><td>есть, кушать</td><td>I <b>eat</b> vegetables.<br>She <b>eats</b> fruits.</td></tr>'+
+  '<tr><td><b>drink</b> / <b>drinks</b></td><td>пить</td><td>We <b>drink</b> juice.<br>He <b>drinks</b> tea.</td></tr>'+
+  '<tr><td><b>have</b> / <b>has</b></td><td>есть, пить (завтрак, обед); иметь</td><td>I <b>have</b> a sandwich.<br>He <b>has</b> milk.</td></tr></table></div>'+
+  '<div class="eg-box" style="margin-top:10px"><b>he / she</b> → eat<b>s</b>, drink<b>s</b>, <b>has</b>. · С he / she добавляем -s, а have меняется на <b>has</b>.</div>'+
+  '<h3 style="margin-top:14px">When? Когда?</h3><div class="scroll"><table><tr><th>English</th><th>Russian</th></tr><tr><td>for breakfast</td><td>на завтрак</td></tr><tr><td>for lunch</td><td>на обед</td></tr><tr><td>every day</td><td>каждый день</td></tr><tr><td>in the afternoon</td><td>днём, после обеда</td></tr><tr><td>in my lunch box</td><td>в моём контейнере для обеда</td></tr></table></div>');
+}
+function soundCard(root){
+ mk(root,'card','<h2>The sound /ɔː/</h2><div class="explain">'+ru2('The letter <b>a</b> in <b>ball, small, tall</b> and <b>walk, talk</b> makes the long sound <b>/ɔː/</b>. Say it long, like a long “o”.','В словах <b>ball, small, tall</b> и <b>walk, talk</b> звук <b>/ɔː/</b> — это долгий звук «о». Тяни его: ball — «боол». Слово <b>water</b> тоже со звуком /ɔː/.')+'</div><div class="vgrid">'+
+  SOUND.map(function(w){return '<div class="vc"><span class="vpic" aria-hidden="true">'+w.pic+'</span><div class="row-wrap" style="justify-content:space-between"><span class="en">'+w.en+'</span>'+listenBtn(w.en)+'</div><span class="ipa">'+w.ipa+'</span><div class="tr"><span class="lang ru">RU</span><span>'+w.ru+'</span></div></div>'}).join('')+'</div>');
+}
+function tableCard(root){
+ var head='<tr><th></th>'+TBL_FOODS.map(function(f){return '<th scope="col"><span class="tpic" aria-label="'+f+'">'+PICS[f]+'</span></th>'}).join('')+'</tr>';
+ var rows=Object.keys(TBL).map(function(n){
+  return '<tr><th scope="row" class="nm">'+n+'</th>'+TBL_FOODS.map(function(f){var v=TBL[n][f];return '<td>'+(v===1?'<span class="face" role="img" aria-label="likes">🙂</span>':v===0?'<span class="face" role="img" aria-label="doesn’t like">🙁</span>':'')+'</td>'}).join('')+'</tr>';
+ }).join('');
+ mk(root,'card','<h2>Look and say</h2><div class="scroll"><table class="likes">'+head+rows+'</table></div><div class="row-wrap" style="margin-top:10px"><span class="chip">🙂 = likes · нравится</span><span class="chip">🙁 = doesn’t like · не нравится</span></div>'+
+  '<div class="eg-box" style="margin-top:12px">Dan likes plums and cheese. He doesn’t like milk and tomatoes. '+listenBtn('Dan likes plums and cheese. He doesn’t like milk and tomatoes.')+'</div><p class="note" style="margin-top:8px">Now say about Tina, Alex and Sofia. Теперь расскажи про Тину, Алекса и Софию.</p>');
+}
+function likeGrammar(root){
+ mk(root,'card','<h2>like and don’t like</h2><div class="explain">'+ru2('<b>I / we / you / they</b>: like · don’t like. <b>He / she / Dan</b>: like<b>s</b> · <b>doesn’t</b> like.','С <b>I / we / you / they</b>: like · don’t like. С <b>he / she / именем</b> добавляем -s: like<b>s</b>. В отрицании: <b>doesn’t like</b> — и -s уже не нужно!')+'</div>'+
+  '<div class="scroll" style="margin-top:12px"><table><tr><th></th><th>🙂 likes</th><th>🙁 doesn’t like</th></tr><tr><td>I</td><td>I <b>like</b> tea.</td><td>I <b>don’t like</b> milk.</td></tr><tr><td>Dan</td><td>Dan <b>likes</b> plums.</td><td>He <b>doesn’t like</b> milk.</td></tr></table></div>');
+}
+function speakLikes(root){
+ var card=mk(root,'card','<h2>Say what you like</h2><p class="note">Press the button. Say the sentences. Then say what is true for you. Нажми кнопку и скажи предложения. Потом скажи про себя.</p><div class="spin" id="sl" aria-live="polite">Press “New foods”.</div><div class="row-wrap"><button class="btn" id="slb" type="button">New foods</button></div>');
+ var sl=card.querySelector('#sl'),keys=['milk','tea','juice','cheese','banana','carrot','tomato','egg','plum','sandwich'];
+ card.querySelector('#slb').onclick=function(){
+  var a=shuffle(keys).slice(0,2);
+  var t1='I like '+a[0]+'.',t2='I don’t like '+a[1]+'.';
+  sl.innerHTML='<span class="bigpic" style="display:inline">'+PICS[a[0]]+'</span> '+t1+' '+listenBtn(t1)+'<br><span class="bigpic" style="display:inline">'+PICS[a[1]]+'</span> '+t2+' '+listenBtn(t2);
+ };
+ mk(root,'card','<h2>Ask and answer</h2><div class="spin" style="min-height:0">What do you have for breakfast?<br><span class="note">Что ты ешь на завтрак?</span> '+listenBtn('What do you have for breakfast?')+'</div><div class="eg-box">I have <b>milk</b> and a <b>cheese sandwich</b> for breakfast.</div><div class="row-wrap" style="margin-top:10px">'+['milk','tea','juice','cheese','sandwich','egg','fruits'].map(function(k){return '<span class="chip">'+PICS[k]+' '+k+'</span>'}).join('')+'</div>');
+}
+
+/* ---------- SENTENCE BUILDER ---------- */
+function scramble(root,id,title,list,intro){
+ var card=mk(root,'card quiz');card.id='q-'+id;
+ var i,pts,c,tries,picks,order,ws,it,finished,msg;
+ function start(){i=0;pts=0;c=0;next()}
+ function next(){
+  if(i>=list.length)return finish();
+  it=list[i];tries=0;picks=[];finished=false;msg='';
+  ws=it.s.split(' ');
+  var idx=ws.map(function(w,k){return k}),g=0;
+  order=shuffle(idx);while(order.join()===idx.join()&&g++<10)order=shuffle(idx);
+  render();
+ }
+ function render(){
+  card.innerHTML='<div class="qhead"><h3>'+title+'</h3><span class="count">'+(i+1)+' / '+list.length+'</span></div><div class="bar"><i style="width:'+(i/list.length*100)+'%"></i></div>'+(i===0&&intro?'<p class="intro">'+intro+'</p>':'')+
+   '<span class="bigpic">'+it.pic+'</span><div class="built" aria-live="polite">'+(picks.length?picks.map(function(k){return '<span>'+ws[k]+'</span>'}).join(' '):'<span class="note">Tap the words in the right order. Нажимай слова по порядку.</span>')+'</div>'+
+   '<div class="answers wordbank">'+order.map(function(k){return '<button type="button" class="opt" data-k="'+k+'"'+(finished||picks.indexOf(k)>-1?' disabled':'')+'>'+ws[k]+'</button>'}).join('')+'</div>'+
+   '<div class="fb" role="status" aria-live="polite">'+msg+'</div><div class="tools">'+(finished?'':'<button class="btn ghost small" type="button" data-act="undo">Undo</button> <button class="btn ghost small" type="button" data-act="clear">Clear</button> ')+(canSay?'<button class="listen" type="button" data-say="'+esc(it.s)+'">Listen</button>':'')+'</div><div class="nav"></div>';
+  if(finished){
+   var nav=card.querySelector('.nav'),last=i===list.length-1;
+   nav.innerHTML='<button class="btn" type="button" data-act="next">'+(last?'See my score':'Next')+'</button>';
+   nav.querySelector('.btn').focus();
+  }
+ }
+ card.addEventListener('click',function(e){
+  var a=e.target.closest('[data-act]');
+  if(a){
+   var act=a.dataset.act;
+   if(act==='undo'){picks.pop();msg='';render()}
+   else if(act==='clear'){picks=[];msg='';render()}
+   else if(act==='next'){i++;next()}
+   return;
+  }
+  var b=e.target.closest('.opt');if(!b||b.disabled||finished)return;
+  picks.push(+b.dataset.k);
+  if(picks.length<ws.length){render();return}
+  var built=picks.map(function(k){return ws[k]}).join(' ');
+  if(built===it.s){
+   var p=tries===0?10:5;pts+=p;if(tries===0)c++;
+   msg='<span class="ok">Correct! +'+p+' points</span>';finished=true;render();
+  }else{
+   tries++;
+   if(tries>=2){msg='<span class="no">Not quite.</span> The sentence is: <b>'+it.s+'</b>';finished=true;picks=ws.map(function(w,k){return k});render()}
+   else{picks=[];msg='<span class="no">Try again.</span> You can still earn 5 points.';render()}
+  }
+ });
+ function finish(){
+  var rec=S.q[id];if(!rec||pts>=rec.pts){S.q[id]={pts:pts,c:c,t:list.length};save()}
+  card.innerHTML='<div class="result"><h3>'+title+'</h3>'+starsSVG(rate(c,list.length))+'<div class="big">'+c+' of '+list.length+' right the first time</div><p class="note">+'+pts+' points this round. Best round: '+S.q[id].pts+'.</p><button class="btn" type="button" id="again">Play again</button></div>';
+  card.querySelector('#again').onclick=start;
+  refreshHud();
+ }
+ start();
+}
+
+var DR={};try{DR=JSON.parse(localStorage.getItem('uf6-draft')||'{}')||{}}catch(e){DR={}}
+function setDraft(k,v){DR[k]=v;try{localStorage.setItem('uf6-draft',JSON.stringify(DR))}catch(e){}}
+function mineCard(root){
+ var rows=[['m1','I like ','.','milk'],['m2','I don’t like ','.','egg'],['m3','I have ',' for breakfast.','tea']];
+ var card=mk(root,'card','<h2>My sentences</h2><p class="note">Finish the sentences about you. Tap a picture word or write your own word. Закончи предложения о себе. Нажми на слово или напиши своё.</p>'+
+  rows.map(function(r){return '<div class="mine"><label for="'+r[0]+'">'+r[1].trim()+'</label><input id="'+r[0]+'" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="'+r[3]+'"><span class="tail">'+r[2].trim()+'</span><div class="st note" id="'+r[0]+'-st"></div></div>'}).join('')+
+  '<div class="row-wrap" style="margin:12px 0 4px" id="chips">'+CHIPS.map(function(k){var w=PICWORDS.filter(function(x){return x.en===k})[0];return '<button type="button" class="chip" data-w="'+k+'">'+(w?w.pic:'')+' '+k+'</button>'}).join('')+'</div><p class="note">Tap a word to put it in the sentence you are writing. Нажми слово — оно попадёт в предложение.</p>'+
+  '<div class="row-wrap" style="margin-top:10px"><button class="btn" type="button" id="chk">Check my sentences</button></div><div class="fb" role="status" aria-live="polite"></div>');
+ var fb=card.querySelector('.fb'),focus=rows[0][0];
+ rows.forEach(function(r){var inp=card.querySelector('#'+r[0]);if(DR[r[0]])inp.value=DR[r[0]];inp.onfocus=function(){focus=r[0]};inp.oninput=function(){setDraft(r[0],inp.value)}});
+ card.querySelector('#chips').onclick=function(e){
+  var b=e.target.closest('[data-w]');if(!b)return;
+  var inp=card.querySelector('#'+focus);inp.value=b.dataset.w;setDraft(focus,inp.value);
+ };
+ card.querySelector('#chk').onclick=function(){
+  var ok=0,filled=0;
+  rows.forEach(function(r){
+   var inp=card.querySelector('#'+r[0]),st=card.querySelector('#'+r[0]+'-st'),v=inp.value.trim().toLowerCase();
+   if(!v){st.textContent='';return}
+   filled++;
+   if(FOODS.indexOf(v)>-1){ok++;var full=r[1]+v+r[2];st.innerHTML='<span style="color:var(--good);font-weight:800">Great!</span> '+full+' '+listenBtn(full)}
+   else st.innerHTML='<span style="color:var(--bad);font-weight:800">Check the word.</span> Use a food or drink word, for example: milk, egg, cheese.';
+  });
+  if(filled<3){fb.innerHTML='<span class="no">Finish all three sentences.</span>';return}
+  var p=ok*10,rec=S.q.mine;if(!rec||p>=rec.pts){S.q.mine={pts:p,c:ok,t:3};save()}
+  fb.innerHTML='<div class="result">'+starsSVG(rate(ok,3))+'<div class="big">'+ok+' of 3 sentences are correct (+'+p+' points)</div></div>';
+  refreshHud();
+ };
+}
+
+
+/* ---------- PAGE 15 BLOCKS ---------- */
+function breakfastCard(root){
+ var items=[['tea','/tiː/','чай','🍵'],['sandwich','/ˈsænwɪtʃ/','бутерброд','🥪'],['egg','/eg/','яйцо','🍳'],['milk','/mɪlk/','молоко','🥛'],['apple','/ˈæpl/','яблоко','🍎'],['plums','/plʌmz/','сливы',PLUM]];
+ mk(root,'card','<h2>The breakfast table</h2><p class="note">Look at the table in your book. What can you see? Посмотри на стол в учебнике. Что ты видишь?</p><div class="vgrid">'+items.map(function(w){return '<div class="vc"><span class="vpic" aria-hidden="true">'+w[3]+'</span><div class="row-wrap" style="justify-content:space-between"><span class="en">'+w[0]+'</span>'+listenBtn(w[0])+'</div><span class="ipa">'+w[1]+'</span><div class="tr"><span class="lang ru">RU</span><span>'+w[2]+'</span></div></div>'}).join('')+'</div>'+
+  '<h3 style="margin-top:16px">Ask and answer</h3><div class="spin" style="min-height:0">A: What do you have for breakfast?<br><span class="note">Что ты ешь на завтрак?</span> '+listenBtn('What do you have for breakfast?')+'</div><div class="spin" style="min-height:0">B: I have tea and a sandwich.<br><span class="note">Я ем (пью) чай и бутерброд.</span> '+listenBtn('I have tea and a sandwich.')+'</div>');
+ mk(root,'card','<h2>a or an?</h2><div class="explain">'+ru2('Use <b>a</b> before a consonant sound: <b>a</b> sandwich, <b>a</b> plum. Use <b>an</b> before a vowel sound (a, e, i, o, u): <b>an</b> egg, <b>an</b> apple.','Перед согласным звуком — <b>a</b>: a sandwich, a plum. Перед гласным звуком (a, e, i, o, u) — <b>an</b>: an egg, an apple. Перед milk, tea, juice артикль не нужен.')+'</div>');
+}
+function speakBreakfast(root){
+ var card=mk(root,'card','<h2>Speaking: ask and answer</h2><p class="note">Work in pairs. Press the button. A asks, B answers with the pictures. Работайте в парах. Один спрашивает, другой отвечает.</p><div class="spin" id="bf" aria-live="polite">Press “New breakfast”.</div><div class="row-wrap"><button class="btn" id="bfb" type="button">New breakfast</button></div>');
+ var bf=card.querySelector('#bf'),X=[['tea','🍵'],['milk','🥛'],['juice','🧃'],['a sandwich','🥪'],['an egg','🍳'],['an apple','🍎'],['cheese','🧀'],['a banana','🍌']];
+ card.querySelector('#bfb').onclick=function(){
+  var a=shuffle(X).slice(0,2),t='I have '+a[0][0]+' and '+a[1][0]+'.';
+  bf.innerHTML='A: What do you have for breakfast?<br>B: <span class="bigpic" style="display:inline">'+a[0][1]+a[1][1]+'</span> '+t+' '+listenBtn(t);
+ };
+}
+function dlgBlock(root){
+ var card=mk(root,'card','<h2>Read and learn: Grandma and Dan</h2><p class="note">Read the dialogue. Tap a <b>red word</b> to see it in Russian. Читай диалог. Нажми на красное слово — увидишь перевод.</p><div class="dialogue">'+DLG.map(function(l){
+  var t=l[1].replace(/[A-Za-z]+/g,function(m){var k=TAPKEYS[m.toLowerCase()];return k?'<button type="button" class="kw" data-k="'+k+'">'+m+'</button>':m});
+  return '<div class="line dl"><span class="who '+l[0].toLowerCase()+'">'+l[0]+'</span><p class="say">'+t+'</p>'+listenBtn(l[1])+'</div>';
+ }).join('')+'</div><div class="gloss hidden" role="status" aria-live="polite"></div>');
+ var g=card.querySelector('.gloss');
+ card.addEventListener('click',function(e){
+  var w=e.target.closest('.kw');if(!w)return;
+  var k=w.dataset.k,x=GLX[k];
+  g.innerHTML='<b>'+k+'</b><span>'+x[0]+'</span><span><span class="lang ru">RU</span> '+x[1]+'</span>';
+  g.classList.remove('hidden');
+  if(canSay)say(k);
+ });
+}
+function whyCard(root){
+ mk(root,'card','<h2>Why? Because …</h2><div class="explain">'+ru2('<b>Why</b> asks for a reason. We answer with <b>Because</b>. For “yes / no” questions with <b>is / are</b> we answer: Yes, it <b>is</b>. / No, they <b>are not</b>.','<b>Why</b> — «почему?». Отвечаем с <b>Because</b> — «потому что». На вопросы с <b>is / are</b> отвечаем: Yes, it <b>is</b>. / No, they <b>are not</b>.')+'</div><div class="scroll" style="margin-top:12px"><table><tr><th>Question</th><th>Answer</th></tr><tr><td>Why is it healthy?<br>Почему это полезно?</td><td>Because it makes you strong.<br>Потому что это делает тебя сильным.</td></tr><tr><td>Are they healthy?<br>Они полезные?</td><td>No, they are not. They make you weak.</td></tr><tr><td>Do you eat healthy food?</td><td>Yes, I do. / No, I don’t.</td></tr></table></div>');
+}
+function ddGrammar(root){
+ mk(root,'card','<h2>don’t or doesn’t?</h2><div class="explain">'+ru2('<b>I / you / we / they</b> → <b>don’t</b>. <b>He / she / Nick</b> → <b>doesn’t</b>. After don’t or doesn’t the verb stays short: doesn’t eat (not eats).','С <b>I / you / we / they</b> говорим <b>don’t</b>. С <b>he / she / именем</b> говорим <b>doesn’t</b>. После don’t и doesn’t глагол без -s: doesn’t <b>eat</b>.')+'</div><div class="scroll" style="margin-top:12px"><table><tr><th>Who</th><th>Sentence</th></tr><tr><td>I, you, we, they<br>Tim and Ann</td><td>I <b>don’t</b> like tomatoes.<br>Tim and Ann <b>don’t</b> like tea.</td></tr><tr><td>he, she<br>Nick, Alex, Sofia</td><td>Nick <b>doesn’t</b> eat pizza.<br>Sofia <b>doesn’t</b> eat apples.</td></tr></table></div><p class="note" style="margin-top:8px">In your book: Nick, Alex, Tim and Ann, Sofia, I, You + eat pizza, drink milk, like tea, eat apples, like tomatoes, drink juice.</p>');
+}
+function famCard(root){
+ var card=mk(root,'card','<h2>Let’s write</h2><p class="note">Finish the sentences about your mother and father. Tap a word or write your own. Закончи предложения о маме и папе. Нажми слово или напиши своё.</p>'+
+  FAMROWS.map(function(r){return '<div class="mine"><label for="'+r[0]+'">'+r[1].trim()+'</label><input id="'+r[0]+'" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="'+r[3]+'"><span class="tail">.</span><div class="st note" id="'+r[0]+'-st"></div></div>'}).join('')+
+  '<div class="row-wrap" style="margin:12px 0 4px" id="fchips">'+['fish','nuts','pizza','chips','tea','milk','juice','cheese','egg','apple','plum','tomato','carrot'].map(function(k){return '<button type="button" class="chip" data-w="'+k+'">'+k+'</button>'}).join('')+'</div><p class="note">You can write two words: fish and nuts. Можно написать два слова: fish and nuts.</p>'+
+  '<div class="row-wrap" style="margin-top:10px"><button class="btn" type="button" id="fchk">Check my sentences</button></div><div class="fb" role="status" aria-live="polite"></div>');
+ var fb=card.querySelector('.fb'),focus=FAMROWS[0][0];
+ FAMROWS.forEach(function(r){var inp=card.querySelector('#'+r[0]);if(DR[r[0]])inp.value=DR[r[0]];inp.onfocus=function(){focus=r[0]};inp.oninput=function(){setDraft(r[0],inp.value)}});
+ card.querySelector('#fchips').onclick=function(e){
+  var b=e.target.closest('[data-w]');if(!b)return;
+  var inp=card.querySelector('#'+focus);inp.value=b.dataset.w;setDraft(focus,inp.value);
+ };
+ card.querySelector('#fchk').onclick=function(){
+  var ok=0,filled=0;
+  FAMROWS.forEach(function(r){
+   var inp=card.querySelector('#'+r[0]),st=card.querySelector('#'+r[0]+'-st'),v=inp.value.trim().toLowerCase();
+   if(!v){st.textContent='';return}
+   filled++;
+   var toks=v.split(/[\s,]+/).filter(function(t){return t&&['and','a','an'].indexOf(t)<0});
+   var good=toks.length>0&&toks.every(function(t){return FOODS.indexOf(t)>-1});
+   if(good){ok++;var full=r[1]+v+r[2];st.innerHTML='<span style="color:var(--good);font-weight:800">Great!</span> '+full+' '+listenBtn(full)}
+   else st.innerHTML='<span style="color:var(--bad);font-weight:800">Check the word.</span> Use a food or drink word, for example: fish, tea, chips.';
+  });
+  if(filled<4){fb.innerHTML='<span class="no">Finish all four sentences.</span>';return}
+  var p=ok*10,rec=S.q.wfam;if(!rec||p>=rec.pts){S.q.wfam={pts:p,c:ok,t:4};save()}
+  fb.innerHTML='<div class="result">'+starsSVG(rate(ok,4))+'<div class="big">'+ok+' of 4 sentences are correct (+'+p+' points)</div></div>';
+  refreshHud();
+ };
+}
+
+/* ---------- STAGES ---------- */
+var STAGES=[
+ {title:'Let’s Learn',sub:'Meet the new words with pictures, sounds and Russian.',ref:'Page 14 · Ex. 1',tint:'blue',ids:['sort'],
+  build:function(r){vocabBlock(r,[0,1,2]);quiz(r,'sort','Drink or food?',Q_SORT,'Is it a drink or food? Это напиток или еда?')}},
+ {title:'Word Games',sub:'Match, look, listen and write the new words.',ref:'Page 14 · Ex. 1 and 4',tint:'pink',ids:['match','look','ru','spell'],
+  build:function(r){
+   matchGame(r);
+   quiz(r,'look','Look and choose',lookItems,'Choose the right word. Выбери правильное слово.');
+   if(canSay)quiz(r,'hear','Listen and choose',listenItems,'Listen and choose the picture. Послушай и выбери картинку.');
+   quiz(r,'ru','English and Russian',ruItems,'Choose the translation. Выбери перевод.');
+   quiz(r,'spell','Look and write',spellItems,'Look at the picture and write the word. Посмотри на картинку и напиши слово.');
+  }},
+ {title:'Read and Point',sub:'Read seven sentences. Find the picture for each one.',ref:'Page 14 · Ex. 2',tint:'green',ids:['point','verbs'],
+  build:function(r){pointBlock(r);quiz(r,'point','Point to the picture',Q_POINT,'Read the sentence. Choose the picture.');verbsCard(r);quiz(r,'verbs','eat, drink or have?',Q_VERBS,'Choose the right word. Выбери правильное слово.')}},
+ {title:'Sound /ɔː/',sub:'Say ball, small, tall, talk and walk with a long “o”.',ref:'Page 14 · Sound box',tint:'blue',ids:['sound'],
+  build:function(r){soundCard(r);quiz(r,'sound','Find the sound',Q_SOUND,'Say the words in your head. Which word has /ɔː/?')}},
+ {title:'I Like, I Don’t Like',sub:'Read the smiley table. Say what Dan, Tina, Alex and Sofia like.',ref:'Page 14 · Ex. 3–5',tint:'pink',ids:['likes','who'],
+  build:function(r){tableCard(r);likeGrammar(r);quiz(r,'likes','like or likes?',Q_LIKES,'Choose the right words. Выбери правильные слова.');quiz(r,'who','Who is it?',Q_WHO,'Look at the table. Посмотри на таблицу.');speakLikes(r)}},
+ {title:'Make Sentences',sub:'Put the words in order. Then write about you.',ref:'Page 14 · Ex. 2 and 3',tint:'green',ids:['order','mine'],
+  build:function(r){scramble(r,'order','Word order',SCR.slice(),'Build the sentence. Составь предложение.');mineCard(r)}},
+ {title:'What Do You Have for Breakfast?',sub:'Look at the breakfast table. Ask and answer with a friend.',ref:'Page 15 · Ex. 5',tint:'blue',ids:['bf'],
+  build:function(r){breakfastCard(r);quiz(r,'bf','What do you have?',Q_BF,'Choose the right answer. Выбери правильный ответ.');speakBreakfast(r)}},
+ {title:'Healthy Food',sub:'Read what Grandma and Dan say. Learn the new words.',ref:'Page 15 · Ex. 6',tint:'pink',ids:['ru2','healthy','why'],
+  build:function(r){
+   vocabBlock(r,[3],'Words from page 15');
+   quiz(r,'ru2','English and Russian',ruItems2,'Choose the translation. Выбери перевод.');
+   dlgBlock(r);
+   quiz(r,'healthy','Grandma and Dan',Q_HEALTHY,'Choose the right answer. Выбери правильный ответ.');
+   whyCard(r);
+   quiz(r,'why','Why? Because …',Q_WHY,'Choose the right word. Выбери правильное слово.');
+  }},
+ {title:'don’t or doesn’t',sub:'Choose the right word and make up sentences.',ref:'Page 15 · Ex. 7',tint:'green',ids:['dd','dd2'],
+  build:function(r){ddGrammar(r);quiz(r,'dd','don’t or doesn’t?',Q_DD,'Choose the right word. Выбери правильное слово.');scramble(r,'dd2','Make up sentences',SCR2.slice(),'Build the sentence. Составь предложение.')}},
+ {title:'Let’s Write',sub:'Write what your mother and father like and don’t like.',ref:'Page 15 · Ex. 8',tint:'blue',ids:['wfam'],
+  build:function(r){famCard(r)}}
+];
+var cur=0;
+function isDone(st){return st.ids.every(function(id){return S.q[id]})}
+function stageStats(st){var c=0,t=0;st.ids.forEach(function(id){if(S.q[id]){c+=S.q[id].c;t+=S.q[id].t}});return {c:c,t:t}}
+function stageStars(st){var s=stageStats(st);return isDone(st)?rate(s.c,s.t):0}
+function xpHTML(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="star-on" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span>'+totalXP()+' points</span>'}
+function refreshHud(){
+ var x=document.getElementById('hudxp');if(x)x.innerHTML=xpHTML();
+ var s=document.getElementById('status'),a=document.getElementById('after');
+ if(cur&&s){
+  var st=STAGES[cur-1],n=st.ids.filter(function(id){return S.q[id]}).length;
+  if(isDone(st)){s.className='status ok';s.innerHTML='Stage complete! '+starsSVG(stageStars(st))}
+  else{s.className='status';s.textContent='Games finished: '+n+' of '+st.ids.length}
+  if(a){a.innerHTML=isDone(st)?'<div class="card result"><div class="big">Well done! Молодец!</div>'+(cur<STAGES.length?'<a class="btn" href="#stage-'+(cur+1)+'" style="text-decoration:none">Next stage</a>':'<a class="btn" href="#" style="text-decoration:none">See all stages</a>')+'</div>':''}
+ }
+}
+function home(){
+ var done=STAGES.filter(isDone).length;
+ var li=STAGES.map(function(st,i){
+  var d=isDone(st);
+  return '<li><span class="node'+(d?' done':'')+'">'+(i+1)+'</span><a class="stagebtn" href="#stage-'+(i+1)+'"><div class="row"><div><h3>'+st.title+'</h3><div class="sub">'+st.sub+'</div></div>'+(d?starsSVG(stageStars(st)):'')+'</div><span class="ref t-'+st.tint+'">'+st.ref+'</span></a></li>';
+ }).join('');
+ app.innerHTML='<div class="top"><span class="kicker">Unit 1 · Lesson Six · pages 14–15</span><span class="xp" id="hudxp">'+xpHTML()+'</span></div><h1>Stay Healthy</h1><div class="tabs"><i></i><i></i><i></i></div>'+
+  '<div class="heroline" aria-hidden="true">🥛 🍵 🧃 💧 🍎 🧀 🥪 🥦</div>'+
+  '<p class="lead">Learn food and drinks. Play, listen and speak! A right answer on the first try gives 10 points, on the second try 5 points.<br>Учим еду и напитки. Играй, слушай и говори! Правильный ответ с первой попытки — 10 баллов, со второй — 5.</p>'+
+  '<ol class="path">'+li+'</ol>'+
+  '<div class="card"><h3>'+(done===STAGES.length?'Lesson complete! Урок пройден!':done+' of '+STAGES.length+' stages complete')+'</h3><p class="note" style="margin:4px 0 10px">Type your name and copy your results for your teacher.</p><div class="row-wrap"><input id="nm" type="text" autocomplete="name" aria-label="Your name" placeholder="Your name" style="font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0;flex:1 1 180px"><button class="btn" type="button" id="cr">Copy my results</button><button class="btn ghost" type="button" id="rs">Start over</button></div><div id="rh"></div></div>';
+ var nm=document.getElementById('nm');nm.value=S.name||'';nm.oninput=function(){S.name=nm.value;save()};
+ var rh=document.getElementById('rh');
+ document.getElementById('cr').onclick=function(){
+  var t='Stay Healthy, Lesson Six – '+(S.name||'(no name)')+'\nTotal: '+totalXP()+' points, '+done+' of '+STAGES.length+' stages complete\n'+STAGES.map(function(st,i){var s=stageStats(st);return (i+1)+'. '+st.title+': '+(isDone(st)?stageStars(st)+'/3 stars ('+s.c+'/'+s.t+' first try)':'not finished')}).join('\n');
+  copyText(t,this,rh);
+ };
+ var rs=document.getElementById('rs'),armed=false;
+ rs.onclick=function(){
+  if(!armed){armed=true;rs.textContent='Press again to erase all progress';setTimeout(function(){armed=false;rs.textContent='Start over'},4000);return}
+  S={name:S.name,q:{}};DR={};save();try{localStorage.removeItem('uf6-draft')}catch(e){}home();
+ };
+}
+function stageScreen(n){
+ var st=STAGES[n-1];
+ app.innerHTML='<a class="back" href="#">← All stages</a><div class="top"><span class="kicker">'+st.ref+'</span><span class="xp" id="hudxp">'+xpHTML()+'</span></div><div class="stagehead"><span class="tag" style="background:var(--'+st.tint+')"></span><h1>'+st.title+'</h1></div><p class="lead" style="margin-bottom:0">'+st.sub+'</p><div class="status" id="status"></div><div id="blocks"></div><div id="after"></div>';
+ st.build(document.getElementById('blocks'));
+ refreshHud();
+}
+function route(){
+ var m=/^#stage-(\d+)$/.exec(location.hash),n=m?+m[1]:0;
+ if(n>=1&&n<=STAGES.length){cur=n;stageScreen(n)}else{cur=0;home()}
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+
+</body></html>
