@@ -28,12 +28,14 @@ jobs:
           import re
 
           grades = [
+              ("3rd-grade","3rd Grade"),
               ("5th-grade", "5th Grade"),
               ("6th-grade", "6th Grade"),
               ("7th-grade", "7th Grade"),
               ("8th-grade", "8th Grade"),
               ("9th-grade", "9th Grade"),
               ("12th-grade", "12th Grade"),
+               ("presentations","Presentations"),
           ]
 
           css = """
